@@ -26,7 +26,8 @@
     "moonNight": "The moon — press it three times to bring the day back",
     "signpost": "Signpost to other sections",
     "eveningOn": "Good evening! The garden is resting.",
-    "eveningOff": "Good morning! The sun is back."
+    "eveningOff": "Good morning! The sun is back.",
+    "motionPause": "Pause animations"
   },
   "nav": {
     "about": "About",
@@ -440,7 +441,7 @@
     "copyFail": "Couldn't copy. Please select the address and copy it manually.",
     "githubLabel": "GitHub",
     "privacyTitle": "Privacy",
-    "privacy": "This site uses no cookies and no trackers. Your browser only remembers the language you choose and whether you prefer the day or evening garden."
+    "privacy": "This site uses no cookies and no trackers. Your browser only remembers the language you choose, whether you prefer the day or evening garden, and whether animations are paused."
   },
   "footer": {
     "copy": "© {year} Sabina",

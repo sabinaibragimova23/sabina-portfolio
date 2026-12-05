@@ -5,7 +5,7 @@ This repository is Sabina's personal portfolio: a static, single-page site in fo
 ## Scope
 
 - Allowed: editing content, translations, styles, interactions and accessibility of the existing one-page site; adding sections that follow the same patterns.
-- Not allowed: frameworks (React, Vue, etc.), bundlers or any build step, server-side code (PHP, Node), databases, paid services, API keys, analytics, trackers, cookies, or third-party scripts. The only external resource is the Google Fonts stylesheet.
+- Not allowed: frameworks (React, Vue, etc.), bundlers or any build step, server-side code (PHP, Node), databases, paid services, API keys, analytics, trackers, cookies, or third-party scripts. There are no external resources: fonts are self-hosted in `/assets/fonts` (keep `OFL.txt` with them).
 - Content rule: use only facts Sabina has provided. Never invent achievements, grades, dates, companies, testimonials, percentages or numbers.
 - Privacy rule: never publish a phone number, a home address, or names, photos or any details of family members.
 
@@ -38,7 +38,7 @@ assets/img/       Images. sabina.jpg is the hero photo.
 - **Accessibility:** one `<h1>` (the hero name), logical heading levels, landmarks (header/nav/main/footer), visible `:focus-visible` styles, every interactive element is a real `<button>` or `<a>` and works with Tab / Enter / Space; Escape closes the menu, the modal, flipped cards and the open book.
 - **External links:** always `target="_blank" rel="noopener noreferrer"` plus the visually hidden `a11y.newTab` text.
 - **Illustrations:** original inline SVG or CSS only. No stock photos, real book covers, film stills, actor likenesses, logos of other organisations or quoted book passages.
-- **Storage:** only the language (`sabina-lang`) and the day/evening garden (`sabina-theme`) may be stored in `localStorage`, always wrapped in try/catch.
+- **Storage:** only the language (`sabina-lang`), the day/evening garden (`sabina-theme`) and the animation pause (`sabina-motion`) may be stored in `localStorage`, always wrapped in try/catch.
 - **Garden theme:** decorations (dividers, edge trees, clouds, fireflies, butterflies) live at the edges or in the background, never behind body text. Keep at most ~15 animated decorative elements visible at once. Interaction animations use transform/opacity and last ≤ 1.2 s each.
 - **Decorative interactive objects** (trees, flowers, sun, plants, ornaments, books, cat, oven) are real `<button>`s with a translated `aria-label` and work with mouse, touch and Enter/Space.
 - **Images** that may be missing (Student Government photos, `baking-*.jpg`) must go through `guardImage()` in `main.js`, which shows an illustrated fallback instead of an empty block.

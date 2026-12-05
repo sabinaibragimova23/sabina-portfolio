@@ -11,6 +11,7 @@
  *   initHeader ........ sticky header, mobile menu, active link, scroll-progress bar
  *   initReveals ....... fade-in on scroll for .reveal elements
  *   initTheme ......... evening-garden easter egg (sun pressed 3 times)
+ *   initMotion ........ "Pause animations" toggle (footer + mobile menu), remembered
  *   initScenery ....... garden dividers, edge trees, flowers and butterflies
  *   initHero .......... #home     typing line, photo fallback, ticker, trees, hello note
  *   initAbout ......... #about    education timeline
@@ -33,7 +34,10 @@
   var $ = function (sel, root) { return (root || document).querySelector(sel); };
   var $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
   var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var reduced = function () { return motionQuery.matches; };
+  /** True when the visitor's "Pause animations" toggle is on (class set on <html>). */
+  var paused = function () { return document.documentElement.classList.contains('paused'); };
+  /** No motion wanted: OS reduced-motion setting OR the site's own pause toggle. Effects show final states. */
+  var reduced = function () { return motionQuery.matches || paused(); };
   var wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var ease = function (k) { return k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; };
@@ -287,27 +291,58 @@
   }
 
   /* =========================================================
+     "Pause animations" toggle
+     ========================================================= */
+  var MOTION_KEY = 'sabina-motion';
+  /** "Pause animations" — pauses every CSS animation (html.paused) and every JS effect loop (via reduced()); remembered. */
+  function initMotion() {
+    var buttons = $$('.motion-toggle');
+    function render() { buttons.forEach(function (b) { b.setAttribute('aria-pressed', String(paused())); }); }
+    render();
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var on = document.documentElement.classList.toggle('paused');
+        try { localStorage.setItem(MOTION_KEY, on ? 'paused' : 'playing'); } catch (e) { /* ignore */ }
+        render();
+        document.dispatchEvent(new Event('motionchange'));
+        runScrollTasks();
+      });
+    });
+  }
+
+  /* =========================================================
      Hero: typing line, photo fallback, ticker, trees, note
      ========================================================= */
   /** #home — typing line, hero photo fallback, "Currently" ticker, shaking trees and the hello note. */
   function initHero() {
     var out = $('.typing-text');
+    var typingLine = $('.hero-typing');
     var token = 0;
+    var CYCLES = 2;       // the typing line stops after two full cycles (WCAG 2.2.2)
+    var finished = false;
+    function settle(lines) { out.textContent = lines[0]; typingLine.classList.add('is-done'); }
     async function run() {
       var my = ++token;
       var lines = t('hero.typing');
       if (!Array.isArray(lines) || !lines.length) return;
-      if (reduced()) { out.textContent = lines[0]; return; }
-      for (var i = 0; my === token; i = (i + 1) % lines.length) {
-        var line = lines[i];
-        for (var c = 1; c <= line.length; c++) { if (my !== token) return; out.textContent = line.slice(0, c); await wait(55); }
-        await wait(1700);
-        for (var d = line.length; d >= 0; d--) { if (my !== token) return; out.textContent = line.slice(0, d); await wait(25); }
-        await wait(350);
+      if (finished || reduced()) { settle(lines); return; }
+      typingLine.classList.remove('is-done');
+      for (var cycle = 0; cycle < CYCLES; cycle++) {
+        for (var i = 0; i < lines.length; i++) {
+          var line = lines[i];
+          for (var c = 1; c <= line.length; c++) { if (my !== token) return; out.textContent = line.slice(0, c); await wait(55); }
+          await wait(1700);
+          for (var d = line.length; d >= 0; d--) { if (my !== token) return; out.textContent = line.slice(0, d); await wait(25); }
+          await wait(350);
+        }
       }
+      if (my !== token) return;
+      finished = true;
+      settle(lines);
     }
     onLang(run);
     motionQuery.addEventListener('change', run);
+    document.addEventListener('motionchange', run);
 
     // Hero photo -> illustrated placeholder if missing
     var img = $('.hero-photo');
@@ -1507,7 +1542,7 @@
      ========================================================= */
   [
     // Page-wide behaviour first (dividers must exist before their flowers are wired)
-    initHeader, initReveals, initTheme, initScenery,
+    initHeader, initReveals, initTheme, initMotion, initScenery,
     // Then each section, in page order
     initHero, initAbout, initSubjects, initProjects, initSkills, initAchievements,
     initActivities, initBooks, initBaking, initPlans, initContact

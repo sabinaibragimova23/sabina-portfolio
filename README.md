@@ -38,6 +38,9 @@ Also: green scroll-progress bar, sticky nav with animated underline, garden divi
 /i18n/kk.json        Kazakh
 /i18n/ug.json        Uyghur (Cyrillic)
 /assets/img/         Photos (sabina.jpg is the hero photo)
+/assets/fonts/       Self-hosted Nunito + Lora (woff2) and their licence, OFL.txt
+/404.html            Styled "page not found" page (all four languages)
+/.htaccess           HTTPS redirect, two security headers, UTF-8, caching, 404 page
 /README.md
 /AGENTS.md           Guidance for AI coding agents
 ```
@@ -61,9 +64,11 @@ Try a language directly: `http://localhost:8000/?lang=ug` (also `kk`, `ru`, `en`
 1. Create a free hosting account and a website in the InfinityFree client area.
 2. Open **Control Panel → Online File Manager** (or connect with an FTP client such as FileZilla using the FTP details from the client area).
 3. Open the **`htdocs`** folder. Delete the default `index2.html` / placeholder files if present.
-4. Upload **the contents** of this project into `htdocs` (so that `htdocs/index.html`, `htdocs/css/`, `htdocs/js/`, `htdocs/i18n/`, `htdocs/assets/` exist). Keep the folder names exactly as they are; file names are case-sensitive on the server.
+4. Upload **the contents** of this project into `htdocs` (so that `htdocs/index.html`, `htdocs/404.html`, `htdocs/.htaccess`, `htdocs/css/`, `htdocs/js/`, `htdocs/i18n/`, `htdocs/assets/` exist). `.htaccess` starts with a dot, so turn on "show hidden files" in your FTP client if you don't see it. Keep the folder names exactly as they are; file names are case-sensitive on the server.
 5. In the client area, enable the free **SSL certificate** for your domain and wait until it is active, then open the site with `https://`. (The "Copy email" button uses the Clipboard API, which needs HTTPS; a fallback is included.)
 6. Open the site and test the language switcher. If text is missing, check that the `i18n` folder and its four `.json` files were uploaded.
+
+7. After the first deployment, check the server settings from `.htaccess`: opening `http://` should redirect to `https://` (301), a wrong address such as `/xyz` should show the garden 404 page, and the response headers (browser DevTools → Network → `index.html` → Headers) should include `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`. If InfinityFree ignores a header, nothing breaks; the site simply works without it. HSTS and a Content-Security-Policy are intentionally **not** set yet, because header support on the free subdomain has to be verified first.
 
 Tip: when you update a file, InfinityFree or your browser may show the old version for a little while. Do a hard refresh (Ctrl + F5 / Cmd + Shift + R).
 
@@ -106,7 +111,7 @@ The included photos were resized for the web and their EXIF metadata (including 
 
 ## Fonts and character coverage
 
-Fonts load from Google Fonts (the only external resource):
+Fonts are self-hosted in `/assets/fonts`, so the site makes **no external requests**. Each font is split into three variable `.woff2` files (latin, cyrillic, cyrillic-ext) declared with `@font-face` and `unicode-range` at the top of `css/style.css`; the browser downloads only the parts a page needs.
 
 - **Nunito** (body text) and **Lora** (headings). Both include the `cyrillic-ext` subset, so every Kazakh letter (ә ғ қ ң ө ұ ү һ і) and Uyghur Cyrillic letter (ә ғ җ қ ң ө ү һ) renders correctly. This was checked against the font files' character maps.
 - Playfair Display and Fraunces were considered but **not used**: Playfair Display lacks ә, ғ, қ, ң, ө, ү, һ and җ, and Fraunces has no Cyrillic at all.
@@ -114,10 +119,16 @@ Fonts load from Google Fonts (the only external resource):
 ## Licences
 
 - **Code and text:** © Sabina. All rights reserved unless you choose to add an open-source licence.
-- **Fonts:** Nunito and Lora are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/), served by Google Fonts.
+- **Fonts:** Nunito and Lora are licensed under the [SIL Open Font License 1.1](https://openfontlicense.org/). The copyright notices and full licence text are in `assets/fonts/OFL.txt`, which must stay next to the font files.
 - **Icons and illustrations:** all icons, illustrations, the ornament pattern and the confetti shapes are original inline SVG/CSS made for this site. No icon libraries, stock images, book covers or film stills are used.
-- **Photos:** Sabina's own photos. The Student Government photos show other students; only publish them with their agreement.
+- **Photos:** Sabina's own photos (see Content & permissions).
+
+## Content & permissions
+
+- Both Student Government photos (`studgov-workshop.jpg`, `studgov-museum.jpg`) are the author's own.
+- Everyone shown in them gave permission to publish (December 2026).
+- Their names are intentionally not published on the site.
 
 ## Privacy
 
-No cookies, analytics or trackers. The browser stores only two small preferences in `localStorage`: the chosen language (`sabina-lang`) and the day/evening garden (`sabina-theme`). No phone number or home address is published.
+No cookies, analytics or trackers. The browser stores only three small preferences in `localStorage`: the chosen language (`sabina-lang`), the day/evening garden (`sabina-theme`) and the "Pause animations" setting (`sabina-motion`). No phone number or home address is published.

@@ -9,16 +9,15 @@
   <meta name="theme-color" content="#FBFAF5">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 26C6 13 15 5 27 5c0 13-8 21-21 21z' fill='%234CAF7A'/%3E%3Cpath d='M8 24 22 10' stroke='%232F6B4F' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
-  <!-- Fonts: Nunito (text) + Lora (headings). Both include the cyrillic-ext subset,
-       which contains every Kazakh and Uyghur letter (ә ғ қ ң ө ұ ү һ і җ). -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+  <!-- Fonts are self-hosted in /assets/fonts (Nunito + Lora, SIL OFL 1.1) and declared in css/style.css. -->
   <link rel="stylesheet" href="css/style.css">
   <script>
-    // Runs before paint: mark JS as available and restore the evening garden (no flash).
+    // Runs before paint: mark JS as available, restore the evening garden and paused animations (no flash).
     document.documentElement.classList.add('js');
-    try { if (localStorage.getItem('sabina-theme') === 'evening') document.documentElement.classList.add('evening'); } catch (e) {}
+    try {
+      if (localStorage.getItem('sabina-theme') === 'evening') document.documentElement.classList.add('evening');
+      if (localStorage.getItem('sabina-motion') === 'paused') document.documentElement.classList.add('paused');
+    } catch (e) {}
   </script>
   <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -49,19 +48,24 @@
           <li><a href="#contact" data-i18n="nav.contact"></a></li>
         </ul>
         <div class="lang-switch lang-switch--menu" role="group" data-i18n-attr="aria-label:a11y.langGroup">
-          <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша (KZ)">KZ</button>
-          <button type="button" data-lang="ru" lang="ru" aria-label="Русский (RU)">RU</button>
-          <button type="button" data-lang="en" lang="en" aria-label="English (EN)">EN</button>
-          <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="Уйғурчә (UG)">UG</button>
+          <button type="button" data-lang="kk" lang="kk" aria-label="KZ, Қазақша">KZ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+          <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="UG, Уйғурчә">UG</button>
         </div>
+        <button type="button" class="motion-toggle motion-toggle--menu" aria-pressed="false">
+          <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>
+          <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+          <span data-i18n="a11y.motionPause"></span>
+        </button>
       </nav>
 
       <div class="header-actions">
         <div class="lang-switch lang-switch--header" role="group" data-i18n-attr="aria-label:a11y.langGroup">
-          <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша (KZ)">KZ</button>
-          <button type="button" data-lang="ru" lang="ru" aria-label="Русский (RU)">RU</button>
-          <button type="button" data-lang="en" lang="en" aria-label="English (EN)">EN</button>
-          <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="Уйғурчә (UG)">UG</button>
+          <button type="button" data-lang="kk" lang="kk" aria-label="KZ, Қазақша">KZ</button>
+          <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+          <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+          <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="UG, Уйғурчә">UG</button>
         </div>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-i18n-attr="aria-label:a11y.menuOpen">
           <span class="menu-bar" aria-hidden="true"></span>
@@ -648,10 +652,10 @@
                 <div class="slider" role="region" data-i18n-attr="aria-label:a11y.slider">
                   <div class="slides">
                     <figure class="slide">
-                      <img src="assets/img/studgov-workshop.jpg" width="960" height="720" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto1Alt">
+                      <img src="assets/img/studgov-workshop.jpg" width="960" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto1Alt">
                     </figure>
                     <figure class="slide">
-                      <img src="assets/img/studgov-museum.jpg" width="960" height="720" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto2Alt">
+                      <img src="assets/img/studgov-museum.jpg" width="960" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto2Alt">
                     </figure>
                   </div>
                   <button type="button" class="slide-btn slide-prev" data-i18n-attr="aria-label:a11y.prev">‹</button>
@@ -717,14 +721,14 @@
           <div class="shelf-scroll" role="group" data-i18n-attr="aria-label:books.shelfLabel">
             <div class="shelf">
               <span class="bookend" aria-hidden="true"></span>
-              <button type="button" class="book" data-book="b1" data-i18n-attr="aria-label:books.b1.title" style="--c:#7B2D32;--h:196px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b1.title"></span></button>
-              <button type="button" class="book" data-book="b2" data-i18n-attr="aria-label:books.b2.title" style="--c:#34465C;--h:178px;--w:58px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b2.title"></span></button>
-              <button type="button" class="book" data-book="b3" data-i18n-attr="aria-label:books.b3.title" style="--c:#7E9C84;--h:184px;--w:48px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b3.title"></span></button>
-              <button type="button" class="book" data-book="b4" data-i18n-attr="aria-label:books.b4.title" style="--c:#6E4A6B;--h:170px;--w:46px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b4.title"></span></button>
-              <button type="button" class="book" data-book="b5" data-i18n-attr="aria-label:books.b5.title" style="--c:#9C6B2E;--h:190px;--w:54px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b5.title"></span></button>
-              <button type="button" class="book" data-book="b6" data-i18n-attr="aria-label:books.b6.title" style="--c:#3F6B57;--h:204px;--w:70px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b6.title"></span></button>
-              <button type="button" class="book" data-book="b7" data-i18n-attr="aria-label:books.b7.title" style="--c:#2E3550;--h:182px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b7.title"></span></button>
-              <button type="button" class="book" data-book="b8" data-i18n-attr="aria-label:books.b8.title" style="--c:#A9553A;--h:174px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b8.title"></span></button>
+              <button type="button" class="book" data-book="b1" data-i18n-attr="aria-label:books.b1.title" style="--c:var(--book-1);--h:196px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b1.title"></span></button>
+              <button type="button" class="book" data-book="b2" data-i18n-attr="aria-label:books.b2.title" style="--c:var(--book-2);--h:178px;--w:58px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b2.title"></span></button>
+              <button type="button" class="book" data-book="b3" data-i18n-attr="aria-label:books.b3.title" style="--c:var(--book-3);--h:184px;--w:48px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b3.title"></span></button>
+              <button type="button" class="book" data-book="b4" data-i18n-attr="aria-label:books.b4.title" style="--c:var(--book-4);--h:170px;--w:46px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b4.title"></span></button>
+              <button type="button" class="book" data-book="b5" data-i18n-attr="aria-label:books.b5.title" style="--c:var(--book-5);--h:190px;--w:54px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b5.title"></span></button>
+              <button type="button" class="book" data-book="b6" data-i18n-attr="aria-label:books.b6.title" style="--c:var(--book-6);--h:204px;--w:70px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b6.title"></span></button>
+              <button type="button" class="book" data-book="b7" data-i18n-attr="aria-label:books.b7.title" style="--c:var(--book-7);--h:182px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b7.title"></span></button>
+              <button type="button" class="book" data-book="b8" data-i18n-attr="aria-label:books.b8.title" style="--c:var(--book-8);--h:174px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b8.title"></span></button>
               <span class="bookend" aria-hidden="true"></span>
               <div class="cat-spot">
                 <p class="cat-bubble" aria-live="polite"></p>
@@ -957,11 +961,16 @@
     <div class="container footer-inner">
       <p><span data-i18n="footer.copy"></span> · <span data-i18n="footer.built"></span></p>
       <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.langGroup">
-        <button type="button" data-lang="kk" lang="kk" aria-label="Қазақша (KZ)">KZ</button>
-        <button type="button" data-lang="ru" lang="ru" aria-label="Русский (RU)">RU</button>
-        <button type="button" data-lang="en" lang="en" aria-label="English (EN)">EN</button>
-        <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="Уйғурчә (UG)">UG</button>
+        <button type="button" data-lang="kk" lang="kk" aria-label="KZ, Қазақша">KZ</button>
+        <button type="button" data-lang="ru" lang="ru" aria-label="RU, Русский">RU</button>
+        <button type="button" data-lang="en" lang="en" aria-label="EN, English">EN</button>
+        <button type="button" data-lang="ug" lang="ug-Cyrl" aria-label="UG, Уйғурчә">UG</button>
       </div>
+      <button type="button" class="motion-toggle" aria-pressed="false">
+        <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>
+        <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+        <span data-i18n="a11y.motionPause"></span>
+      </button>
       <a class="to-top" href="#home" data-i18n-attr="aria-label:a11y.backToTop">↑</a>
     </div>
   </footer>
