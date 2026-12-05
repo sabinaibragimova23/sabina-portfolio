@@ -295,6 +295,22 @@
       toggle.setAttribute('aria-label', t(paused ? 'a11y.play' : 'a11y.pause'));
     });
 
+    // Below 600px the marquee is replaced by one item at a time that fades every 4 s.
+    // It stops while paused, focused, in a hidden tab, or with reduced motion.
+    var smallScreen = window.matchMedia('(max-width: 599px)');
+    var tickIndex = 0;
+    function showTick(i) {
+      var items = $$('li:not([aria-hidden])', track);
+      tickIndex = (i + items.length) % items.length;
+      items.forEach(function (li, k) { li.classList.toggle('is-current', k === tickIndex); });
+    }
+    showTick(0);
+    setInterval(function () {
+      if (!smallScreen.matches || reduced() || document.hidden ||
+          ticker.classList.contains('is-paused') || ticker.matches(':focus-within')) return;
+      showTick(tickIndex + 1);
+    }, 4000);
+
     // Trees: shake, drop leaves / apples, and a hello note from the left tree
     var scene = $('.hero-scene');
     var note = $('.tree-note', scene);
@@ -1199,6 +1215,20 @@
       markShelf(null);
       if (returnTo) returnTo.focus();
     }
+    // Shrink each spine's font (14px → 9px) until the full title fits in up to two lines.
+    function fitSpines() {
+      $$('.spine-title').forEach(function (el) {
+        var size = 14;
+        el.style.fontSize = size + 'px';
+        while ((el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1) && size > 9) {
+          size -= 0.5;
+          el.style.fontSize = size + 'px';
+        }
+      });
+    }
+    onLang(function () { requestAnimationFrame(fitSpines); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSpines);
+
     books.forEach(function (b) { b.addEventListener('click', function () { open(b.getAttribute('data-book')); }); });
     $('.book-close', viewer).addEventListener('click', function () { if (!busy) close(); });
     viewer.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !busy) close(); });

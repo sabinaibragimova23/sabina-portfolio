@@ -419,7 +419,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 /* ==========================================================================
    SUBJECTS
    ========================================================================== */
-.subject-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; }
+.subject-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.3rem; }
+.subject-card { flex: 0 1 calc((100% - 2.6rem) / 3); }
 .subject-card { perspective: 1200px; }
 .subject-inner { position: relative; display: grid; height: 100%; transform-style: preserve-3d; transition: transform .75s var(--ease-out); }
 .subject-card.is-flipped .subject-inner { transform: rotateY(180deg); }
@@ -742,7 +743,12 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 }
 .book::before, .book::after { content: ""; position: absolute; left: 7px; right: 7px; height: 3px; background: var(--gold); border-radius: 2px; }
 .book::before { top: 10px; } .book::after { bottom: 10px; }
-.spine-title { display: inline-block; writing-mode: vertical-rl; transform: rotate(180deg); max-height: calc(var(--h) - 34px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.1; }
+.spine-title {
+  display: block; width: calc(100% - 12px); height: calc(100% - 6px); margin: 0 auto;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  white-space: normal; overflow-wrap: break-word; line-height: 1.12; text-align: center; overflow: hidden;
+  font-size: 14px; /* js/main.js fitSpines() shrinks this until the whole title fits */
+}
 .ribbon { position: absolute; top: -2px; right: 8px; width: 8px; height: 26px; background: var(--peach); clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%); }
 .book:hover, .book:focus-visible { transform: translateY(-16px); box-shadow: inset -6px 0 0 rgba(0, 0, 0, .12), 0 12px 18px rgba(58, 42, 34, .25); }
 .book:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
@@ -952,7 +958,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
 @media (max-width: 960px) {
   .hero-grid, .about-grid, .bake-layout, .contact-layout { grid-template-columns: 1fr; }
   .hero-scene { order: -1; max-width: 520px; }
-  .subject-grid { grid-template-columns: repeat(2, 1fr); }
+  .subject-card { flex-basis: calc((100% - 1.3rem) / 2); }
   .sg-grid, .cur-grid { grid-template-columns: 1fr; }
   .mailbox svg { width: 180px; }
   .contact-layout { text-align: left; }
@@ -966,7 +972,7 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .project-grid, .contact-cards, .gallery-grid { grid-template-columns: 1fr; }
   .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .bake-cards { grid-template-columns: repeat(2, 1fr); }
-  .subject-grid { grid-template-columns: 1fr; }
+  .subject-card { flex-basis: 100%; }
   .ornaments { gap: .4rem; }
   .ornament { width: 84px; height: 84px; padding: 14px; }
   .string { height: 40px; } .ornament-item:nth-child(2) .string { height: 60px; }
@@ -995,6 +1001,16 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .bake-name { font-size: .9rem; }
 }
 
+/* "Currently" ticker on small phones: one item at a time, fading every 4 s (js/main.js) */
+@media (max-width: 599px) {
+  .ticker { border-radius: 18px; }
+  .ticker-viewport { -webkit-mask-image: none; mask-image: none; }
+  .ticker-track { display: grid; width: auto; animation: none; white-space: normal; line-height: 1.3; font-size: .88rem; }
+  .ticker-track li { grid-area: 1 / 1; opacity: 0; transition: opacity .5s; }
+  .ticker-track li.is-current { opacity: 1; }
+  .ticker-track li[aria-hidden="true"] { display: none; }
+}
+
 /* ==========================================================================
    Reduced motion: no movement; final states are shown instead
    ========================================================================== */
@@ -1009,6 +1025,8 @@ section[id] { scroll-margin-top: calc(var(--header-h) + 8px); }
   .ticker-viewport { -webkit-mask-image: none; mask-image: none; }
   .ticker-track { animation: none !important; flex-wrap: wrap; width: auto; white-space: normal; gap: .3rem 1.5rem; }
   .ticker-track li[aria-hidden="true"] { display: none; }
+  .ticker-track { display: flex !important; }
+  .ticker-track li { grid-area: auto !important; opacity: 1 !important; }
   .ticker-toggle { display: none; }
   .plant .grow { transform: scaleY(1) !important; }
   .timeline-card, .sign-text { opacity: 1; transform: none; }
