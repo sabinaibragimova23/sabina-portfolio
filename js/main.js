@@ -4,6 +4,25 @@
  * Vanilla JS, no dependencies. All text comes from I18n.t() (js/i18n.js).
  * Every animation checks prefers-reduced-motion and shows the final state instead.
  * All illustrations below are original inline SVG.
+ *
+ * Contents (one init function per page area, called in this order at the bottom):
+ *   Helpers ........... $, $$, wait, clamp, ease, seeded, svgEl, replayClass, scroll loop, toast
+ *   ART ............... original SVG markup (seeds, sprouts, flowers, butterfly, books, bakes)
+ *   initHeader ........ sticky header, mobile menu, active link, scroll-progress bar
+ *   initReveals ....... fade-in on scroll for .reveal elements
+ *   initTheme ......... evening-garden easter egg (sun pressed 3 times)
+ *   initScenery ....... garden dividers, edge trees, flowers and butterflies
+ *   initHero .......... #home     typing line, photo fallback, ticker, trees, hello note
+ *   initAbout ......... #about    education timeline
+ *   initSubjects ...... #subjects flip cards, sprouts, mini visualisations (VIZ)
+ *   initProjects ...... #projects tilt, card animations, case-study modal
+ *   initSkills ........ #skills   skill garden, bubbles, watering, filters
+ *   initAchievements .. #achievements ornaments, terminal
+ *   initActivities .... #activities photo slider, garland + confetti, staircase
+ *   initBooks ......... #books    bookshelf, page-turn viewer, sleepy cat
+ *   initBaking ........ #baking   oven, recipe cards, gallery
+ *   initPlans ......... #plans    garden trail with walking girl and signs
+ *   initContact ....... #contact  copy email, mailbox
  */
 (function () {
   'use strict';
@@ -148,6 +167,7 @@
   /* =========================================================
      Header, menu, active section, progress bar, reveals
      ========================================================= */
+  /** Header — mobile menu (focus trap, scroll lock), active nav link, header shadow and scroll-progress bar. */
   function initHeader() {
     var header = $('.site-header');
     var toggle = $('.menu-toggle');
@@ -204,6 +224,7 @@
     }
   }
 
+  /** Fades in every .reveal element the first time it scrolls into view. */
   function initReveals() {
     var items = $$('.reveal');
     if (!('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('is-visible'); }); return; }
@@ -243,6 +264,7 @@
      Evening garden (easter egg: press the sun 3 times)
      ========================================================= */
   var THEME_KEY = 'sabina-theme';
+  /** Evening garden — three presses on the hero sun toggle html.evening; the choice is saved (sabina-theme). */
   function initTheme() {
     var sun = $('.scene-sun');
     var root = document.documentElement;
@@ -267,6 +289,7 @@
   /* =========================================================
      Hero: typing line, photo fallback, ticker, trees, note
      ========================================================= */
+  /** #home — typing line, hero photo fallback, "Currently" ticker, shaking trees and the hello note. */
   function initHero() {
     var out = $('.typing-text');
     var token = 0;
@@ -463,6 +486,7 @@
     anim.onfinish = function () { anim.cancel(); perch(); };
   }
 
+  /** Scenery shared by all sections — garden dividers, interactive flowers + butterflies, parallax edge trees. */
   function initScenery() {
     // Dividers: a row of trees, bushes and flowers (each one different)
     $$('.garden-divider').forEach(function (div) {
@@ -513,7 +537,8 @@
   /* =========================================================
      About: education timeline draws itself on scroll
      ========================================================= */
-  function initTimeline() {
+  /** #about — the education timeline line grows with scroll and lights each item it reaches. */
+  function initAbout() {
     var tl = $('#timeline');
     var fill = $('.timeline-fill', tl);
     var items = $$('.timeline-item', tl);
@@ -678,6 +703,7 @@
     }
   };
 
+  /** #subjects — flip cards (Enter/Space, Esc), seeds that sprout, one mini visualisation per subject (see VIZ). */
   function initSubjects() {
     $$('.subject-card').forEach(function (card) {
       var kind = card.getAttribute('data-subject');
@@ -751,10 +777,11 @@
         svg.classList.add('is-predicting');
         timer = setTimeout(function () { svg.classList.add('is-done'); }, reduced() ? 0 : 1200);
       },
-      reset: function () {}
+      reset: function () {} // the finished ring stays visible; it replays on the next hover
     };
   }
 
+  /** #projects — card tilt, taxi / prediction-ring animations, and the case-study <dialog>. */
   function initProjects() {
     $$('.project-card').forEach(function (card) {
       var anim = card.getAttribute('data-project') === 'taxi' ? taxiAnimation(card) : ringAnimation(card);
@@ -850,7 +877,8 @@
       '</g></svg>';
   }
 
-  function initGarden() {
+  /** #skills — builds the plant buttons, their stakes and "Where I used it" bubbles; sprouts can be watered; filters dim plants. */
+  function initSkills() {
     var garden = $('#garden');
     var bed = $('#garden-bed');
     var bubble = $('#plant-bubble');
@@ -976,6 +1004,7 @@
   /* =========================================================
      Achievements: ornaments on a branch
      ========================================================= */
+  /** #achievements — ornaments swing and open their description; the terminal types its result. */
   function initAchievements() {
     var tree = $('#ach-tree');
     var buttons = $$('.ornament', tree);
@@ -1029,6 +1058,7 @@
   ];
   var CONFETTI_COLORS = ['#4CAF7A', '#E8956B', '#B98A3E', '#7B2D32', '#5B7FBF', '#6CC294'];
 
+  /** #activities — Student Government photo slider, garland + confetti, curator → coordinator staircase. */
   function initActivities() {
     // --- Photo slider with illustrated fallback ---
     var slider = $('.slider');
@@ -1176,6 +1206,7 @@
      ========================================================= */
   var BOOK_LABELS = { b1: 'favourite', b2: 'finished', b4: 'reread' };
 
+  /** #books — spine titles fit to size, page-turn viewer, sleepy cat that suggests a book. */
   function initBooks() {
     var viewer = $('#book-viewer');
     var book = $('.open-book', viewer);
@@ -1275,6 +1306,7 @@
      ========================================================= */
   var BAKE_IDS = ['cinnamon', 'napoleon', 'cookies', 'cupcakes', 'charlotte', 'brownies'];
 
+  /** #baking — oven with a random bake and a crumb-stealing mouse, recipe flip cards, photo gallery fallbacks. */
   function initBaking() {
     $$('.bake-card').forEach(function (card) {
       $('.bake-art', card).innerHTML = '<svg viewBox="0 0 120 80">' + ART.bakes[card.getAttribute('data-bake')] + '</svg>';
@@ -1344,7 +1376,8 @@
   /* =========================================================
      Roadmap: garden trail, walking girl, wooden signs
      ========================================================= */
-  function initRoadmap() {
+  /** #plans — draws the trail through the signs; the walker follows scroll, pauses at each sign and opens it. */
+  function initPlans() {
     var trail = $('#trail');
     var svg = $('.trail-svg', trail);
     var base = $('.trail-base', svg);
@@ -1456,6 +1489,7 @@
     ta.remove();
     return ok;
   }
+  /** #contact — copy email: mailbox flag goes up, a letter flies out, toast confirms. */
   function initContact() {
     var mailbox = $('.mailbox');
     $$('.copy-btn').forEach(function (btn) {
@@ -1471,11 +1505,15 @@
   /* =========================================================
      Boot
      ========================================================= */
-  [initHeader, initReveals, initTheme, initHero, initScenery, initTimeline, initSubjects, initProjects,
-    initGarden, initAchievements, initActivities, initBooks, initBaking, initRoadmap, initContact]
-    .forEach(function (init) {
-      try { init(); } catch (err) { console.error('[init]', init.name, err); }
-    });
+  [
+    // Page-wide behaviour first (dividers must exist before their flowers are wired)
+    initHeader, initReveals, initTheme, initScenery,
+    // Then each section, in page order
+    initHero, initAbout, initSubjects, initProjects, initSkills, initAchievements,
+    initActivities, initBooks, initBaking, initPlans, initContact
+  ].forEach(function (init) {
+    try { init(); } catch (err) { console.error('[init]', init.name, err); } // one broken section never stops the rest
+  });
   I18n.ready.then(runScrollTasks);
   motionQuery.addEventListener('change', runScrollTasks);
 })();

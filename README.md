@@ -30,9 +30,9 @@ Also: green scroll-progress bar, sticky nav with animated underline, garden divi
 
 ```
 /index.html          Page structure only (text comes from /i18n via data-i18n keys)
-/css/style.css       All styles; colours and sizes are CSS custom properties in :root
+/css/style.css       All styles; every colour, spacing value and radius is a custom property in :root
 /js/i18n.js          Language loading, switching, fallback to English, ?lang= support
-/js/main.js          Navigation, scroll animations and every section's interaction
+/js/main.js          One documented init function per section (see the contents list at the top)
 /i18n/en.json        English text (the reference file)
 /i18n/ru.json        Russian
 /i18n/kk.json        Kazakh
