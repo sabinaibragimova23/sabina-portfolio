@@ -1,0 +1,37 @@
+# Sabina's portfolio — server settings for InfinityFree (Apache).
+# Intentionally NOT set yet: HSTS and Content-Security-Policy. Header support on the
+# free subdomain must be verified after deployment first (see README → Deploy).
+
+# 1. Redirect HTTP to HTTPS (301). Three conditions avoid redirect loops behind InfinityFree's proxy.
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:CF-Visitor} !{"scheme":"https"}
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# 2. Security headers
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# 3. UTF-8 charset
+AddDefaultCharset UTF-8
+AddCharset UTF-8 .html .css .js .json .txt .md
+AddType font/woff2 .woff2
+
+# 4. Browser caching for css/js/images/fonts
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/css "access plus 1 week"
+  ExpiresByType application/javascript "access plus 1 week"
+  ExpiresByType text/javascript "access plus 1 week"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# 5. Custom "page not found"
+ErrorDocument 404 /404.html
