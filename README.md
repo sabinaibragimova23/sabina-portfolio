@@ -8,18 +8,23 @@ A friendly, light and interactive one-page site that introduces Sabina, a 3rd-ye
 
 ## Sections
 
-| # | Section | Interaction |
-|---|---------|-------------|
-| 4.1 | Hero | Typing line, photo in an organic blob with floating leaves |
-| 4.2 | About & Education | Vertical timeline that draws itself on scroll |
-| 4.3 | Subjects I enjoy | Flip cards with live mini-visualisations (code typer, k-means clusters, bell curve, ER diagram, matrix transform) |
-| 4.4 | Projects | Tilt cards, taxi driving a route, prediction ring, details modal with GitHub link |
-| 4.5 | Skill garden | Plants grow on scroll, filters (All / Confident / Learning), name on hover/tap |
-| 4.6 | Achievements | Badges unlock with a shine; terminal card types `> access granted ✓` |
-| 4.7 | Extracurricular & work | Ornament confetti on the Student Government card; marker climbs the Curator → Coordinator staircase |
-| 4.8 | Hobbies | Bookshelf with a 3D page-turn; oven that bakes pastries |
-| 4.9 | Roadmap | Winding path drawn through milestones that light up one by one |
-| 4.10 | Contact | `mailto:` link, "Copy email" button with toast, GitHub link, privacy note |
+The whole site is a soft storybook garden (original inline SVG only). Decorations stay at the edges and in the background, never behind body text.
+
+| Section | What's there | Interactions |
+|---|---|---|
+| Hero | Storybook landscape behind the photo, fun-facts cards, "Currently" ticker | Typing line; trees shake and drop leaves/apples (one drops a hello note); flowers bloom and release a butterfly that lands on a heading; wooden signpost links; **easter egg:** press the sun 3× for the evening garden |
+| About | Family paragraph, mother tongue, education timeline | Timeline draws itself on scroll |
+| Subjects | 5 case-style cards: What it is · What I learned · Why I love it | Flip card; the seed sprouts into a subject plant; mini visualisations (code typer, k-means clusters, bell curve, ER diagram, matrix grid) |
+| Projects | Mini Taxi Almaty, Smoking Status Prediction | Tilt, taxi / prediction ring, case-study modal (Idea → Role → What I did → What I learned → GitHub) |
+| Skill garden | Raised garden bed: flowering plants = confident, sprouts = learning | Filters; click a plant → it grows, blooms and shows a "Where I used it" bubble; click a sprout → watering can, it grows a leaf, "Still growing!" |
+| Achievements | Ornaments on a branch | Shine on scroll; click → swing + description; terminal types `> access granted ✓` |
+| Extracurricular & work | Timeline: Student Government, Curator → Coordinator | Photo slider (with illustrated fallback); garland lights up + leaf/ornament confetti; marker climbs a staircase of responsibilities |
+| Bookshelf | 8 classics, favourite genre | Books pull out on hover/focus; 3D page-turn with an original illustration and a note; sleepy cat suggests a random book |
+| Baking corner | Oven, 6 recipe flip cards, photo gallery | Bake → glowing window, steam, a random bake on the tray, a mouse grabs a crumb; flip cards show "why I love baking it" |
+| Roadmap | Garden trail with wooden signs | A girl walks the trail as you scroll and stops at each sign, which opens |
+| Contact | Mailbox, email, GitHub, privacy note | Copy email → mailbox flag goes up, a letter flies out, "Email copied!" toast |
+
+Also: green scroll-progress bar, sticky nav with animated underline, garden dividers between sections, parallax edge trees on wide screens, fireflies, and a footer with a fence and a house with a lit window.
 
 ## Folder structure
 
@@ -68,10 +73,13 @@ All visible text lives in `/i18n/*.json`. Nothing needs to change in the HTML or
 
 - Keys are nested objects; the HTML refers to them with dot paths, e.g. `data-i18n="hero.intro"`.
 - Attributes are translated with `data-i18n-attr="aria-label:a11y.menuOpen; alt:hero.photoAlt"`.
-- `{year}` inside a string is replaced with the current year (used in the footer).
+- `{year}` inside a string is replaced with the current year (used in the footer). Other placeholders such as `{name}`, `{n}` and `{total}` are filled in by `main.js`.
+- Arrays render as lists: `data-i18n-list="subjects.pp.learned"` creates one `<li>` per item.
 - `hero.typing` is an array: add or remove lines freely.
 
 **To change a sentence:** edit it in `en.json`, then edit the same key in `ru.json`, `kk.json` and `ug.json`.
+
+**Book titles:** Kazakh and Uyghur titles of the Western novels are literal translations; adjust them if you prefer the title of a specific published translation.
 
 **To add a new string:** add the key to all four files, then use it in the HTML (`data-i18n="section.newKey"`) or in JS (`I18n.t('section.newKey')`). If a key is missing in a language, English is shown and a warning appears in the browser console.
 
@@ -91,7 +99,8 @@ python -c "import json;k=lambda d,p='':set().union(*[k(v,p+a+'.') if isinstance(
 
 - `assets/img/sabina.jpg` — hero photo (portrait; it is cropped into the blob, focused near the top). If the file is missing, an illustrated placeholder is shown automatically.
 - `assets/img/sabina-about.jpg` — photo in the About section.
-- `assets/img/studgov-workshop.jpg`, `assets/img/studgov-museum.jpg` — Student Government photos.
+- `assets/img/studgov-workshop.jpg`, `assets/img/studgov-museum.jpg` — Student Government photo slider. If a file is missing, an illustrated campus drawing is shown instead of an empty block.
+- `assets/img/baking-1.jpg`, `baking-2.jpg`, `baking-3.jpg` — "From my kitchen" gallery. **Not included yet:** add your own photos with exactly these names (landscape, about 1200×800). Until then each slot shows an illustrated "Photo coming soon" card. Their alt text comes from `baking.photoAlt` in the JSON files.
 
 The included photos were resized for the web and their EXIF metadata (including any location data) was removed. To replace a photo, keep the same file name, or update the `src`, `width` and `height` in `index.html`. Keep images under ~200 KB each (about 900–1200 px wide, JPEG quality ~80).
 
@@ -111,4 +120,4 @@ Fonts load from Google Fonts (the only external resource):
 
 ## Privacy
 
-No cookies, analytics or trackers. The only data stored in the browser is the chosen language (`localStorage` key `sabina-lang`). No phone number or home address is published.
+No cookies, analytics or trackers. The browser stores only two small preferences in `localStorage`: the chosen language (`sabina-lang`) and the day/evening garden (`sabina-theme`). No phone number or home address is published.

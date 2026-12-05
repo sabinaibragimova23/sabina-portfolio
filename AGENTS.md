@@ -34,7 +34,10 @@ assets/img/       Images. sabina.jpg is the hero photo.
 - **Accessibility:** one `<h1>` (the hero name), logical heading levels, landmarks (header/nav/main/footer), visible `:focus-visible` styles, every interactive element is a real `<button>` or `<a>` and works with Tab / Enter / Space; Escape closes the menu, the modal, flipped cards and the open book.
 - **External links:** always `target="_blank" rel="noopener noreferrer"` plus the visually hidden `a11y.newTab` text.
 - **Illustrations:** original inline SVG or CSS only. No stock photos, real book covers, film stills, actor likenesses, logos of other organisations or quoted book passages.
-- **Storage:** only the language choice may be stored (`localStorage` key `sabina-lang`), always wrapped in try/catch.
+- **Storage:** only the language (`sabina-lang`) and the day/evening garden (`sabina-theme`) may be stored in `localStorage`, always wrapped in try/catch.
+- **Garden theme:** decorations (dividers, edge trees, clouds, fireflies, butterflies) live at the edges or in the background, never behind body text. Keep at most ~15 animated decorative elements visible at once. Interaction animations use transform/opacity and last ≤ 1.2 s each.
+- **Decorative interactive objects** (trees, flowers, sun, plants, ornaments, books, cat, oven) are real `<button>`s with a translated `aria-label` and work with mouse, touch and Enter/Space.
+- **Images** that may be missing (Student Government photos, `baking-*.jpg`) must go through `guardImage()` in `main.js`, which shows an illustrated fallback instead of an empty block.
 
 ## Commands
 
@@ -61,4 +64,5 @@ Deploy: upload the folder contents into `htdocs/` on InfinityFree (see README.md
 4. **Reduced motion respected:** with `prefers-reduced-motion: reduce`, no movement-based animation runs and final states are shown.
 5. **Content and privacy:** no phone number, no address, no family names or photos; no invented facts or numbers; no cookies or trackers.
 6. **Works on InfinityFree over HTTPS:** only relative paths to local files, no server code, no build step, no console errors.
-7. **Fonts:** every Kazakh (ә ғ қ ң ө ұ ү һ і) and Uyghur Cyrillic (ә ғ җ қ ң ө ү һ) letter renders in the chosen fonts.
+7. **Interactions:** every interactive decoration has a translated aria-label and works with keyboard and touch; no console errors.
+8. **Fonts:** every Kazakh (ә ғ қ ң ө ұ ү һ і) and Uyghur Cyrillic (ә ғ җ қ ң ө ү һ) letter renders in the chosen fonts.

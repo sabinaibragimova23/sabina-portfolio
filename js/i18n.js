@@ -5,6 +5,7 @@
  * - Markup uses:
  *     data-i18n="section.key"                  -> sets textContent
  *     data-i18n-attr="aria-label:a.b; alt:c.d" -> sets attributes
+ *     data-i18n-list="section.arrayKey"        -> renders an array as <li> items
  * - Language priority: ?lang=… -> localStorage -> "en".
  * - If a language file fails to load, English is used instead.
  * - Switching keeps the reader on the same section (no jump to top).
@@ -83,6 +84,17 @@
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var value = t(el.getAttribute('data-i18n'), { year: year });
       if (typeof value === 'string') el.textContent = value;
+    });
+
+    // data-i18n-list="key" -> one <li> per array item (e.g. "What I learned" chips)
+    document.querySelectorAll('[data-i18n-list]').forEach(function (el) {
+      var items = t(el.getAttribute('data-i18n-list'));
+      el.textContent = '';
+      (Array.isArray(items) ? items : []).forEach(function (item) {
+        var li = document.createElement('li');
+        li.textContent = item;
+        el.appendChild(li);
+      });
     });
 
     document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {

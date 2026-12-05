@@ -15,56 +15,39 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
   <link rel="stylesheet" href="css/style.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>
+    // Runs before paint: mark JS as available and restore the evening garden (no flash).
+    document.documentElement.classList.add('js');
+    try { if (localStorage.getItem('sabina-theme') === 'evening') document.documentElement.classList.add('evening'); } catch (e) {}
+  </script>
   <script src="js/i18n.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="a11y.skip"></a>
-
-  <!-- Reusable SVG symbols (decorative) -->
-  <svg class="sprite" aria-hidden="true" focusable="false">
-    <symbol id="i-leaf" viewBox="0 0 40 40">
-      <path d="M6 34C6 17 17 6 34 6c0 17-11 28-28 28z" fill="currentColor"/>
-      <path d="M9 31 27 13" stroke="rgba(255,255,255,.55)" stroke-width="1.6" stroke-linecap="round"/>
-    </symbol>
-    <symbol id="i-plant-grown" viewBox="0 0 80 110">
-      <path class="stem" d="M40 108V38" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>
-      <path d="M40 78C24 78 14 66 12 52c15 0 26 10 28 26z" fill="var(--leaf-a,#4CAF7A)"/>
-      <path d="M40 66c3-15 14-24 28-24-1 15-12 25-28 24z" fill="var(--leaf-b,#6CC294)"/>
-      <path d="M40 48c-11-2-17-12-16-24 11 2 18 11 16 24z" fill="var(--leaf-a,#4CAF7A)"/>
-      <circle cx="40" cy="30" r="9" fill="var(--bloom,#F4B7A0)"/>
-      <circle cx="40" cy="30" r="3.5" fill="#E8A33D"/>
-    </symbol>
-    <symbol id="i-plant-sprout" viewBox="0 0 80 110">
-      <path d="M40 108V76" stroke="#2F6B4F" stroke-width="4" stroke-linecap="round"/>
-      <path d="M40 80c-12 0-19-8-20-18 11 0 19 7 20 18z" fill="#6CC294"/>
-      <path d="M40 78c2-11 10-17 20-17-1 10-9 17-20 17z" fill="#A8D5BA"/>
-    </symbol>
-  </svg>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- ===================== HEADER ===================== -->
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="header-inner container">
       <a class="brand" href="#home" data-i18n-attr="aria-label:a11y.home">
-        <svg class="brand-leaf" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
+        <svg class="brand-leaf" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 34C6 17 17 6 34 6c0 17-11 28-28 28z" fill="currentColor"/><path d="M9 31 27 13" stroke="#fff" stroke-opacity=".55" stroke-width="1.6" stroke-linecap="round"/></svg>
         <span data-i18n="hero.name"></span>
       </a>
 
       <nav class="main-nav" id="main-nav" data-i18n-attr="aria-label:a11y.mainNav">
         <ul class="nav-list">
-          <li><a href="#home" data-i18n="nav.home"></a></li>
           <li><a href="#about" data-i18n="nav.about"></a></li>
           <li><a href="#subjects" data-i18n="nav.subjects"></a></li>
           <li><a href="#projects" data-i18n="nav.projects"></a></li>
           <li><a href="#skills" data-i18n="nav.skills"></a></li>
           <li><a href="#achievements" data-i18n="nav.achievements"></a></li>
           <li><a href="#activities" data-i18n="nav.activities"></a></li>
-          <li><a href="#hobbies" data-i18n="nav.hobbies"></a></li>
+          <li><a href="#books" data-i18n="nav.books"></a></li>
+          <li><a href="#baking" data-i18n="nav.baking"></a></li>
           <li><a href="#plans" data-i18n="nav.plans"></a></li>
           <li><a href="#contact" data-i18n="nav.contact"></a></li>
         </ul>
-        <!-- Language switcher inside the mobile menu -->
         <div class="lang-switch lang-switch--menu" role="group" data-i18n-attr="aria-label:a11y.langGroup">
           <button type="button" data-lang="kk" lang="kk">KZ</button>
           <button type="button" data-lang="ru" lang="ru">RU</button>
@@ -95,7 +78,7 @@
 
   <main id="main" tabindex="-1">
 
-    <!-- ===================== 4.1 HERO ===================== -->
+    <!-- ===================== HERO ===================== -->
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-text">
@@ -110,12 +93,81 @@
             <a class="btn btn-primary" href="#projects" data-i18n="hero.ctaProjects"></a>
             <a class="btn btn-ghost" href="#contact" data-i18n="hero.ctaContact"></a>
           </div>
+
+          <!-- Fun facts -->
+          <ul class="facts" data-i18n-attr="aria-label:hero.factsLabel">
+            <li class="fact">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><circle cx="16" cy="16" r="12" fill="#E8F5EC" stroke="#2F6B4F" stroke-width="2"/><path d="M4 16h24M16 4c-5 6-5 18 0 24M16 4c5 6 5 18 0 24" fill="none" stroke="#2F6B4F" stroke-width="1.6"/></svg>
+              <span data-i18n="hero.facts.languages"></span>
+            </li>
+            <li class="fact">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="#F4B7A0"><circle cx="8" cy="12" r="4"/><circle cx="16" cy="10" r="4.6" fill="#E8956B"/><circle cx="24" cy="12" r="4"/></g><path d="M8 16v10M16 15v11M24 16v10" stroke="#4CAF7A" stroke-width="2.4" stroke-linecap="round"/></svg>
+              <span data-i18n="hero.facts.sisters"></span>
+            </li>
+            <li class="fact">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="#5B7FBF" stroke-width="1.8"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="#5B7FBF" stroke-width="1.8" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13" ry="5" fill="none" stroke="#5B7FBF" stroke-width="1.8" transform="rotate(-60 16 16)"/><circle cx="16" cy="16" r="2.6" fill="#D9774A"/></svg>
+              <span data-i18n="hero.facts.school"></span>
+            </li>
+            <li class="fact">
+              <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M16 6 2 12l14 6 14-6z" fill="#2F6B4F"/><path d="M8 15v6c0 2.5 4 4.5 8 4.5s8-2 8-4.5v-6l-8 3.5z" fill="#4CAF7A"/><path d="M28 13v7" stroke="#B98A3E" stroke-width="2" stroke-linecap="round"/></svg>
+              <span data-i18n="hero.facts.grant"></span>
+            </li>
+          </ul>
+
+          <!-- "Currently" ticker (pausable; static list when reduced motion is on) -->
+          <div class="ticker">
+            <span class="ticker-label"><span class="live-dot" aria-hidden="true"></span><span data-i18n="hero.currentlyLabel"></span></span>
+            <div class="ticker-viewport">
+              <ul class="ticker-track">
+                <li data-i18n="hero.currently.studying"></li>
+                <li data-i18n="hero.currently.learning"></li>
+                <li data-i18n="hero.currently.reading"></li>
+              </ul>
+            </div>
+            <button type="button" class="ticker-toggle" aria-pressed="false" data-i18n-attr="aria-label:a11y.pause">
+              <svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 3h3v10H4zM9 3h3v10H9z" fill="currentColor"/></svg>
+              <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg>
+            </button>
+          </div>
         </div>
 
-        <div class="hero-visual">
+        <!-- Storybook landscape -->
+        <div class="hero-scene">
+          <svg class="scene-bg" viewBox="0 0 520 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" style="stop-color: var(--sky-top)"/>
+                <stop offset="1" style="stop-color: var(--sky-bottom)"/>
+              </linearGradient>
+            </defs>
+            <rect width="520" height="460" fill="url(#sky)"/>
+            <path d="M0 300 C 90 240 170 250 250 280 S 420 230 520 270 V460 H0z" style="fill: var(--hill-far)"/>
+            <path d="M0 350 C 110 300 220 320 300 345 S 460 320 520 330 V460 H0z" style="fill: var(--hill-near)"/>
+            <path d="M0 400 C 120 380 260 392 380 386 S 480 380 520 388 V460 H0z" style="fill: var(--grass)"/>
+            <path d="M300 460 C 280 430 330 410 300 385 C 280 368 300 350 318 340 L 326 342 C 312 356 296 370 316 388 C 344 412 304 432 330 460z" style="fill: var(--path)"/>
+            <g fill="#fff" opacity=".85">
+              <circle cx="60" cy="420" r="3"/><circle cx="96" cy="436" r="2.5"/><circle cx="200" cy="430" r="3"/><circle cx="430" cy="428" r="3"/><circle cx="470" cy="444" r="2.5"/>
+            </g>
+            <g fill="#F4B7A0"><circle cx="150" cy="440" r="3"/><circle cx="390" cy="446" r="3"/><circle cx="250" cy="446" r="2.5"/></g>
+          </svg>
+
+          <div class="cloud c1" aria-hidden="true"><svg viewBox="0 0 120 50"><path d="M18 44c-10 0-16-6-16-13s6-13 15-12C20 8 30 2 42 4c9 1 15 7 17 14 3-5 10-8 17-6 9 2 13 9 12 16 9 0 15 6 15 12s-6 10-14 10z" fill="#fff"/></svg></div>
+          <div class="cloud c2" aria-hidden="true"><svg viewBox="0 0 120 50"><path d="M18 44c-10 0-16-6-16-13s6-13 15-12C20 8 30 2 42 4c9 1 15 7 17 14 3-5 10-8 17-6 9 2 13 9 12 16 9 0 15 6 15 12s-6 10-14 10z" fill="#fff"/></svg></div>
+
+          <button type="button" class="scene-sun">
+            <svg class="sun" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><g stroke="#F2B84B" stroke-width="3" stroke-linecap="round"><path d="M32 4v7M32 53v7M4 32h7M53 32h7M12 12l5 5M47 47l5 5M12 52l5-5M47 17l5-5"/></g><circle cx="32" cy="32" r="14" fill="#F7CC5C"/><circle cx="27" cy="29" r="1.8" fill="#8A6A58"/><circle cx="37" cy="29" r="1.8" fill="#8A6A58"/><path d="M27 36q5 4 10 0" stroke="#8A6A58" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+            <svg class="moon" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M40 10a22 22 0 1 0 14 34A18 18 0 0 1 40 10z" fill="#F6EBC8"/><circle cx="30" cy="36" r="3" fill="#E5D6A8"/><circle cx="24" cy="26" r="2" fill="#E5D6A8"/></svg>
+          </button>
+
+          <button type="button" class="scene-tree tree-left" data-tree="note" data-i18n-attr="aria-label:a11y.tree">
+            <svg viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M56 160V96c0-8-10-14-14-20M60 120c4-10 12-14 18-18" stroke="#8A6A58" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="60" cy="56" r="42" fill="#6CC294"/><circle cx="34" cy="74" r="26" fill="#4CAF7A"/><circle cx="86" cy="72" r="28" fill="#5DB886"/><circle cx="62" cy="40" r="22" fill="#86D0A5"/><circle cx="48" cy="44" r="6" fill="#fff" opacity=".3"/></svg>
+          </button>
+          <button type="button" class="scene-tree tree-right" data-tree="apple" data-i18n-attr="aria-label:a11y.appleTree">
+            <svg viewBox="0 0 120 160" aria-hidden="true" focusable="false"><path d="M60 160V92" stroke="#8A6A58" stroke-width="9" stroke-linecap="round"/><circle cx="60" cy="58" r="44" fill="#5DB886"/><circle cx="36" cy="70" r="24" fill="#4CAF7A"/><circle cx="84" cy="70" r="24" fill="#4CAF7A"/><g fill="#E2574C"><circle cx="40" cy="52" r="5"/><circle cx="74" cy="40" r="5"/><circle cx="86" cy="76" r="5"/><circle cx="56" cy="80" r="5"/></g></svg>
+          </button>
+
           <div class="photo-blob">
             <img class="hero-photo" src="assets/img/sabina.jpg" width="640" height="1138" alt="" data-i18n-attr="alt:hero.photoAlt" fetchpriority="high">
-            <!-- Shown only if sabina.jpg is missing -->
             <svg class="photo-placeholder" viewBox="0 0 300 340" role="img" data-i18n-attr="aria-label:hero.placeholderAlt" hidden>
               <rect width="300" height="340" fill="#E8F5EC"/>
               <circle cx="150" cy="170" r="92" fill="#FDEBE0"/>
@@ -124,23 +176,36 @@
               <path d="M230 110c0-26-17-44-44-44 0 26 17 44 44 44z" fill="#A8D5BA"/>
             </svg>
           </div>
-          <!-- Floating leaves (decorative) -->
-          <svg class="float-leaf fl-1" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
-          <svg class="float-leaf fl-2" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
-          <svg class="float-leaf fl-3" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
-          <svg class="float-leaf fl-4" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
-          <svg class="float-leaf fl-5" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
+
+          <nav class="signpost" data-i18n-attr="aria-label:a11y.signpost">
+            <span class="sign-pole" aria-hidden="true"></span>
+            <a href="#projects" class="sign-arrow" data-i18n="hero.sign.projects"></a>
+            <a href="#books" class="sign-arrow sign-left" data-i18n="hero.sign.books"></a>
+            <a href="#contact" class="sign-arrow" data-i18n="hero.sign.contact"></a>
+          </nav>
+
+          <button type="button" class="bloom-flower hf1" data-i18n-attr="aria-label:a11y.flower"></button>
+          <button type="button" class="bloom-flower hf2" data-i18n-attr="aria-label:a11y.flower"></button>
+
+          <span class="firefly" style="--x:18%;--y:30%;--d:0s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:80%;--y:24%;--d:-1.5s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:66%;--y:62%;--d:-3s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:30%;--y:58%;--d:-4.5s" aria-hidden="true"></span>
+
+          <div class="tree-note" aria-live="polite"></div>
         </div>
       </div>
+      <div class="garden-divider" data-seed="1" data-flower="62"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.2 ABOUT & EDUCATION ===================== -->
-    <section class="section" id="about" aria-labelledby="about-title">
+    <!-- ===================== ABOUT & EDUCATION ===================== -->
+    <section class="section bg-cream" id="about" aria-labelledby="about-title">
       <div class="container">
-        <p class="kicker" data-i18n="about.kicker"></p>
-        <h2 class="section-title" id="about-title" data-i18n="about.title"></h2>
+        <header class="section-head">
+          <p class="kicker" data-i18n="about.kicker"></p>
+          <h2 class="section-title" id="about-title" data-i18n="about.title"></h2>
+          <p class="section-sub" data-i18n="about.subtitle"></p>
+        </header>
 
         <div class="about-grid">
           <div class="about-text reveal">
@@ -149,7 +214,7 @@
             </figure>
             <p data-i18n="about.family"></p>
             <p class="about-lang">
-              <svg class="inline-leaf" aria-hidden="true" focusable="false"><use href="#i-leaf"/></svg>
+              <svg class="inline-leaf" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M6 34C6 17 17 6 34 6c0 17-11 28-28 28z" fill="currentColor"/></svg>
               <span data-i18n="about.language"></span>
             </p>
           </div>
@@ -185,25 +250,31 @@
           </div>
         </div>
       </div>
+      <div class="garden-divider" data-seed="2"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.3 SUBJECTS ===================== -->
-    <section class="section section-tint" id="subjects" aria-labelledby="subjects-title">
+    <!-- ===================== SUBJECTS ===================== -->
+    <section class="section bg-mint" id="subjects" aria-labelledby="subjects-title">
+      <div class="edge-deco" data-edge="3" aria-hidden="true"></div>
       <div class="container">
-        <p class="kicker" data-i18n="subjects.kicker"></p>
-        <h2 class="section-title" id="subjects-title" data-i18n="subjects.title"></h2>
-        <p class="section-sub" data-i18n="subjects.subtitle"></p>
+        <header class="section-head">
+          <p class="kicker" data-i18n="subjects.kicker"></p>
+          <h2 class="section-title" id="subjects-title" data-i18n="subjects.title"></h2>
+          <p class="section-sub" data-i18n="subjects.subtitle"></p>
+        </header>
 
         <ul class="subject-grid">
           <!-- PP1 / PP2 -->
           <li class="subject-card reveal" data-subject="pp">
             <div class="subject-inner">
               <div class="subject-face subject-front">
+                <span class="seed" aria-hidden="true"></span>
                 <span class="subject-icon" aria-hidden="true">&lt;/&gt;</span>
                 <h3><button class="subject-flip" type="button" aria-expanded="false" aria-controls="back-pp" data-i18n="subjects.pp.title"></button></h3>
-                <p data-i18n="subjects.pp.desc"></p>
+                <p class="block-label" data-i18n="subjects.whatIs"></p>
+                <p class="what" data-i18n="subjects.pp.what"></p>
+                <p class="block-label" data-i18n="subjects.learned"></p>
+                <ul class="learned" data-i18n-list="subjects.pp.learned"></ul>
                 <span class="flip-hint" aria-hidden="true"><span data-i18n="subjects.flipHint"></span> →</span>
               </div>
               <div class="subject-face subject-back" id="back-pp" tabindex="-1" inert>
@@ -217,7 +288,10 @@
                   <button type="button" class="pill" data-code="py" aria-pressed="true">Python</button>
                   <button type="button" class="pill" data-code="cpp" aria-pressed="false">C++</button>
                 </div>
-                <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                <div class="back-foot">
+                  <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                  <span class="sprout" data-sprout="pp" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </li>
@@ -226,9 +300,13 @@
           <li class="subject-card reveal" data-subject="dm">
             <div class="subject-inner">
               <div class="subject-face subject-front">
+                <span class="seed" aria-hidden="true"></span>
                 <span class="subject-icon" aria-hidden="true">⁘</span>
                 <h3><button class="subject-flip" type="button" aria-expanded="false" aria-controls="back-dm" data-i18n="subjects.dm.title"></button></h3>
-                <p data-i18n="subjects.dm.desc"></p>
+                <p class="block-label" data-i18n="subjects.whatIs"></p>
+                <p class="what" data-i18n="subjects.dm.what"></p>
+                <p class="block-label" data-i18n="subjects.learned"></p>
+                <ul class="learned" data-i18n-list="subjects.dm.learned"></ul>
                 <span class="flip-hint" aria-hidden="true"><span data-i18n="subjects.flipHint"></span> →</span>
               </div>
               <div class="subject-face subject-back" id="back-dm" tabindex="-1" inert>
@@ -238,7 +316,10 @@
                 <div class="viz-controls">
                   <button type="button" class="pill" data-action="cluster" aria-pressed="false"></button>
                 </div>
-                <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                <div class="back-foot">
+                  <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                  <span class="sprout" data-sprout="dm" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </li>
@@ -247,9 +328,13 @@
           <li class="subject-card reveal" data-subject="stats">
             <div class="subject-inner">
               <div class="subject-face subject-front">
+                <span class="seed" aria-hidden="true"></span>
                 <span class="subject-icon" aria-hidden="true">σ</span>
                 <h3><button class="subject-flip" type="button" aria-expanded="false" aria-controls="back-stats" data-i18n="subjects.stats.title"></button></h3>
-                <p data-i18n="subjects.stats.desc"></p>
+                <p class="block-label" data-i18n="subjects.whatIs"></p>
+                <p class="what" data-i18n="subjects.stats.what"></p>
+                <p class="block-label" data-i18n="subjects.learned"></p>
+                <ul class="learned" data-i18n-list="subjects.stats.learned"></ul>
                 <span class="flip-hint" aria-hidden="true"><span data-i18n="subjects.flipHint"></span> →</span>
               </div>
               <div class="subject-face subject-back" id="back-stats" tabindex="-1" inert>
@@ -259,7 +344,10 @@
                 <div class="viz-controls">
                   <button type="button" class="pill" data-action="replay" data-i18n="subjects.stats.replay"></button>
                 </div>
-                <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                <div class="back-foot">
+                  <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                  <span class="sprout" data-sprout="stats" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </li>
@@ -268,9 +356,13 @@
           <li class="subject-card reveal" data-subject="db">
             <div class="subject-inner">
               <div class="subject-face subject-front">
+                <span class="seed" aria-hidden="true"></span>
                 <span class="subject-icon" aria-hidden="true">⛁</span>
                 <h3><button class="subject-flip" type="button" aria-expanded="false" aria-controls="back-db" data-i18n="subjects.db.title"></button></h3>
-                <p data-i18n="subjects.db.desc"></p>
+                <p class="block-label" data-i18n="subjects.whatIs"></p>
+                <p class="what" data-i18n="subjects.db.what"></p>
+                <p class="block-label" data-i18n="subjects.learned"></p>
+                <ul class="learned" data-i18n-list="subjects.db.learned"></ul>
                 <span class="flip-hint" aria-hidden="true"><span data-i18n="subjects.flipHint"></span> →</span>
               </div>
               <div class="subject-face subject-back" id="back-db" tabindex="-1" inert>
@@ -295,7 +387,10 @@
                   </g>
                 </svg>
                 <p class="viz-hint" data-i18n="subjects.db.hint"></p>
-                <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                <div class="back-foot">
+                  <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                  <span class="sprout" data-sprout="db" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </li>
@@ -304,9 +399,13 @@
           <li class="subject-card reveal" data-subject="la">
             <div class="subject-inner">
               <div class="subject-face subject-front">
+                <span class="seed" aria-hidden="true"></span>
                 <span class="subject-icon" aria-hidden="true">[ ]</span>
                 <h3><button class="subject-flip" type="button" aria-expanded="false" aria-controls="back-la" data-i18n="subjects.la.title"></button></h3>
-                <p data-i18n="subjects.la.desc"></p>
+                <p class="block-label" data-i18n="subjects.whatIs"></p>
+                <p class="what" data-i18n="subjects.la.what"></p>
+                <p class="block-label" data-i18n="subjects.learned"></p>
+                <ul class="learned" data-i18n-list="subjects.la.learned"></ul>
                 <span class="flip-hint" aria-hidden="true"><span data-i18n="subjects.flipHint"></span> →</span>
               </div>
               <div class="subject-face subject-back" id="back-la" tabindex="-1" inert>
@@ -316,38 +415,43 @@
                   <svg viewBox="-60 -60 120 120" role="img" data-i18n-attr="aria-label:subjects.la.vizLabel">
                     <g class="la-grid"></g>
                   </svg>
-                  <output class="matrix-readout" aria-live="polite">[ 1 0 ; 0 1 ]</output>
+                  <output class="matrix-readout" aria-live="polite">[ 1  0 ; 0  1 ]</output>
                 </div>
                 <div class="viz-controls">
                   <button type="button" class="pill" data-transform="rotate" aria-pressed="false" data-i18n="subjects.la.rotate"></button>
                   <button type="button" class="pill" data-transform="shear" aria-pressed="false" data-i18n="subjects.la.shear"></button>
                   <button type="button" class="pill" data-transform="reset" data-i18n="subjects.la.reset"></button>
                 </div>
-                <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                <div class="back-foot">
+                  <button class="subject-back-btn" type="button" data-i18n="subjects.back"></button>
+                  <span class="sprout" data-sprout="la" aria-hidden="true"></span>
+                </div>
               </div>
             </div>
           </li>
         </ul>
       </div>
+      <div class="garden-divider" data-seed="3" data-flower="20"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.4 PROJECTS ===================== -->
-    <section class="section" id="projects" aria-labelledby="projects-title">
+    <!-- ===================== PROJECTS ===================== -->
+    <section class="section bg-cream" id="projects" aria-labelledby="projects-title">
       <div class="container">
-        <p class="kicker" data-i18n="projects.kicker"></p>
-        <h2 class="section-title" id="projects-title" data-i18n="projects.title"></h2>
-        <p class="section-sub" data-i18n="projects.subtitle"></p>
+        <header class="section-head">
+          <p class="kicker" data-i18n="projects.kicker"></p>
+          <h2 class="section-title" id="projects-title" data-i18n="projects.title"></h2>
+          <p class="section-sub" data-i18n="projects.subtitle"></p>
+        </header>
 
         <div class="project-grid">
           <article class="project-card reveal" data-project="taxi">
             <svg class="project-viz viz-taxi" viewBox="0 0 260 130" role="img" data-i18n-attr="aria-label:projects.taxi.vizLabel">
               <rect width="260" height="130" rx="14" fill="#E8F5EC"/>
               <path d="M0 96h260M70 0v130M190 0v130" stroke="#fff" stroke-width="8"/>
+              <circle cx="120" cy="18" r="10" fill="#A8D5BA"/><circle cx="232" cy="104" r="12" fill="#A8D5BA"/>
               <path class="taxi-route" d="M40 92 C 80 92, 90 40, 130 48 S 190 70, 218 40" fill="none" stroke="#2F6B4F" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-              <g class="pin" transform="translate(40 92)"><path d="M0 0c-9-12-12-17-12-22a12 12 0 0 1 24 0c0 5-3 10-12 22z" fill="#7B2D32"/><circle cy="-22" r="4.5" fill="#fff"/></g>
-              <g class="pin" transform="translate(218 40)"><path d="M0 0c-9-12-12-17-12-22a12 12 0 0 1 24 0c0 5-3 10-12 22z" fill="#2F6B4F"/><circle cy="-22" r="4.5" fill="#fff"/></g>
+              <g transform="translate(40 92)"><path d="M0 0c-9-12-12-17-12-22a12 12 0 0 1 24 0c0 5-3 10-12 22z" fill="#7B2D32"/><circle cy="-22" r="4.5" fill="#fff"/></g>
+              <g transform="translate(218 40)"><path d="M0 0c-9-12-12-17-12-22a12 12 0 0 1 24 0c0 5-3 10-12 22z" fill="#2F6B4F"/><circle cy="-22" r="4.5" fill="#fff"/></g>
               <g class="taxi" transform="translate(40 92)">
                 <g transform="translate(-17 -20)">
                   <rect x="2" y="6" width="32" height="12" rx="4" fill="#F2C14E"/>
@@ -355,7 +459,6 @@
                   <path d="M11 6l3-4h3v4zM19 6V2h3l3 4z" fill="#CFE8F3"/>
                   <rect x="13" y="-3" width="10" height="3" rx="1" fill="#3A2A22"/>
                   <circle cx="10" cy="18" r="4" fill="#3A2A22"/><circle cx="27" cy="18" r="4" fill="#3A2A22"/>
-                  <rect x="4" y="10" width="28" height="2" fill="#3A2A22" opacity=".35"/>
                 </g>
               </g>
             </svg>
@@ -377,7 +480,7 @@
               <circle class="ring-progress" cx="100" cy="65" r="38" fill="none" stroke="#4CAF7A" stroke-width="10" stroke-linecap="round" pathLength="100" transform="rotate(-90 100 65)"/>
               <g class="ring-dots" fill="#2F6B4F"><circle cx="88" cy="65" r="3.5"/><circle cx="100" cy="65" r="3.5"/><circle cx="112" cy="65" r="3.5"/></g>
               <path class="ring-check" d="M86 66l9 9 18-20" fill="none" stroke="#2F6B4F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
-              <g class="lead-badge" transform="translate(186 52)">
+              <g transform="translate(186 52)">
                 <circle r="26" fill="#fff"/>
                 <path d="M0-14l4.1 8.4 9.2 1.3-6.6 6.5 1.6 9.2L0 7.1l-8.3 4.3 1.6-9.2-6.6-6.5 9.2-1.3z" fill="#B98A3E"/>
               </g>
@@ -396,14 +499,18 @@
         </div>
       </div>
 
-      <!-- Project details modal (native <dialog>: Esc closes, focus is trapped) -->
+      <!-- Case-study modal (native <dialog>: Esc closes, focus stays inside) -->
       <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
         <div class="modal-inner">
           <button class="modal-close" type="button" data-i18n-attr="aria-label:a11y.close">×</button>
           <h3 id="modal-title"></h3>
-          <p class="modal-role"><strong data-i18n="projects.roleLabel"></strong>: <span class="modal-role-text"></span></p>
-          <p class="modal-details"></p>
           <ul class="tags modal-tags"></ul>
+          <ol class="case-steps">
+            <li><h4 data-i18n="projects.idea"></h4><p class="m-idea"></p></li>
+            <li><h4 data-i18n="projects.role"></h4><p class="m-role"></p></li>
+            <li><h4 data-i18n="projects.did"></h4><ul class="m-did"></ul></li>
+            <li><h4 data-i18n="projects.learned"></h4><p class="m-learned"></p></li>
+          </ol>
           <a class="btn btn-primary modal-github" href="#" target="_blank" rel="noopener noreferrer">
             <svg width="18" height="18" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
             <span data-i18n="projects.github"></span>
@@ -411,73 +518,104 @@
           </a>
         </div>
       </dialog>
+      <div class="garden-divider" data-seed="4"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.5 SKILLS GARDEN ===================== -->
-    <section class="section section-tint" id="skills" aria-labelledby="skills-title">
+    <!-- ===================== SKILL GARDEN ===================== -->
+    <section class="section bg-mint" id="skills" aria-labelledby="skills-title">
+      <div class="edge-deco" data-edge="5" aria-hidden="true"></div>
       <div class="container">
-        <p class="kicker" data-i18n="skills.kicker"></p>
-        <h2 class="section-title" id="skills-title" data-i18n="skills.title"></h2>
-        <p class="section-sub" data-i18n="skills.subtitle"></p>
+        <header class="section-head">
+          <p class="kicker" data-i18n="skills.kicker"></p>
+          <h2 class="section-title" id="skills-title" data-i18n="skills.title"></h2>
+          <p class="section-sub" data-i18n="skills.subtitle"></p>
+        </header>
 
-        <div class="filters" role="group" data-i18n-attr="aria-label:skills.filterLabel">
-          <button type="button" class="pill" data-filter="all" aria-pressed="true" data-i18n="skills.all"></button>
-          <button type="button" class="pill" data-filter="grown" aria-pressed="false" data-i18n="skills.confident"></button>
-          <button type="button" class="pill" data-filter="sprout" aria-pressed="false" data-i18n="skills.learning"></button>
+        <div class="garden-toolbar">
+          <div class="filters" role="group" data-i18n-attr="aria-label:skills.filterLabel">
+            <button type="button" class="pill" data-filter="all" aria-pressed="true" data-i18n="skills.all"></button>
+            <button type="button" class="pill" data-filter="grown" aria-pressed="false"><span class="dot dot-grown" aria-hidden="true"></span><span data-i18n="skills.confident"></span></button>
+            <button type="button" class="pill" data-filter="sprout" aria-pressed="false"><span class="dot dot-sprout" aria-hidden="true"></span><span data-i18n="skills.learning"></span></button>
+          </div>
+          <p class="hint" data-i18n="skills.hint"></p>
         </div>
 
-        <div class="garden" id="garden">
-          <ul class="garden-bed">
-            <li data-kind="grown" data-skill="python"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="sql" style="--bloom:#F6D28B"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="sprout" data-skill="c"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-sprout"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="cpp" style="--bloom:#D9A7C7"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="java" style="--bloom:#F4B7A0"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="sprout" data-skill="agile"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-sprout"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="html" style="--bloom:#F6D28B"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="css" style="--bloom:#B9D7F0"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="sprout" data-skill="cyber"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-sprout"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-            <li data-kind="grown" data-skill="figma" style="--bloom:#D9A7C7"><button type="button" class="plant"><svg aria-hidden="true" focusable="false"><use href="#i-plant-grown"/></svg><span class="plant-tip" aria-hidden="true"></span></button></li>
-          </ul>
-          <div class="garden-soil" aria-hidden="true"></div>
+        <div class="garden" id="garden" role="group" data-i18n-attr="aria-label:skills.gardenLabel">
+          <svg class="garden-backdrop" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+            <circle cx="900" cy="60" r="34" fill="#FBE3B0" opacity=".8"/>
+            <path d="M0 220 C 160 170 300 190 460 205 S 800 170 1000 200 V300 H0z" fill="#D8EEDF"/>
+            <g fill="#BFE0CB"><circle cx="90" cy="210" r="34"/><circle cx="140" cy="200" r="26"/><circle cx="880" cy="200" r="36"/><circle cx="830" cy="210" r="24"/></g>
+            <g stroke="#D9C2A3" stroke-width="7" stroke-linecap="round">
+              <path d="M0 236H1000M0 262H1000"/>
+              <path d="M30 220v60M100 220v60M170 220v60M240 220v60M310 220v60M380 220v60M450 220v60M520 220v60M590 220v60M660 220v60M730 220v60M800 220v60M870 220v60M940 220v60"/>
+            </g>
+          </svg>
+          <ul class="garden-bed" id="garden-bed"></ul>
+          <div class="plant-bubble" id="plant-bubble" hidden aria-live="polite"></div>
         </div>
-
-        <!-- Plain-text summary for quick scanning and screen readers -->
-        <dl class="skill-summary">
-          <div><dt data-i18n="skills.grownList"></dt><dd class="skill-list" data-kind="grown"></dd></div>
-          <div><dt data-i18n="skills.sproutList"></dt><dd class="skill-list" data-kind="sprout"></dd></div>
-        </dl>
       </div>
+      <div class="garden-divider" data-seed="5" data-flower="78"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.6 ACHIEVEMENTS ===================== -->
-    <section class="section" id="achievements" aria-labelledby="achievements-title">
+    <!-- ===================== ACHIEVEMENTS ===================== -->
+    <section class="section bg-cream" id="achievements" aria-labelledby="achievements-title">
       <div class="container">
-        <p class="kicker" data-i18n="achievements.kicker"></p>
-        <h2 class="section-title" id="achievements-title" data-i18n="achievements.title"></h2>
+        <header class="section-head">
+          <p class="kicker" data-i18n="achievements.kicker"></p>
+          <h2 class="section-title" id="achievements-title" data-i18n="achievements.title"></h2>
+          <p class="section-sub" data-i18n="achievements.subtitle"></p>
+        </header>
 
-        <ul class="badge-grid">
-          <li class="badge-card">
-            <span class="badge-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M32 12 4 24l28 12 28-12z" fill="#2F6B4F"/><path d="M16 30v12c0 5 8 9 16 9s16-4 16-9V30l-16 7z" fill="#4CAF7A"/><path d="M56 26v14" stroke="#B98A3E" stroke-width="3" stroke-linecap="round"/><circle cx="56" cy="42" r="3" fill="#B98A3E"/></svg>
-            </span>
+        <div class="ach-tree" id="ach-tree">
+          <svg class="branch" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+            <path d="M-10 40 C 200 10 380 60 560 34 S 880 20 1010 44" fill="none" stroke="#8A6A58" stroke-width="14" stroke-linecap="round"/>
+            <path d="M300 34c20-26 46-30 66-20M640 30c16 20 40 24 62 14" fill="none" stroke="#8A6A58" stroke-width="7" stroke-linecap="round"/>
+            <g fill="#6CC294"><ellipse cx="120" cy="22" rx="20" ry="9" transform="rotate(-20 120 22)"/><ellipse cx="372" cy="12" rx="18" ry="8" transform="rotate(15 372 12)"/><ellipse cx="520" cy="56" rx="18" ry="8" transform="rotate(25 520 56)"/><ellipse cx="708" cy="46" rx="20" ry="9" transform="rotate(-15 708 46)"/><ellipse cx="900" cy="20" rx="18" ry="8" transform="rotate(10 900 20)"/></g>
+            <g fill="#4CAF7A"><ellipse cx="200" cy="44" rx="16" ry="7" transform="rotate(30 200 44)"/><ellipse cx="800" cy="44" rx="16" ry="7" transform="rotate(-30 800 44)"/></g>
+          </svg>
+          <ul class="ornaments" data-i18n-attr="aria-label:achievements.branchLabel">
+            <li class="ornament-item" data-ach="grant">
+              <span class="ornament-hang">
+                <span class="string" aria-hidden="true"></span>
+                <button type="button" class="ornament" aria-expanded="false" aria-controls="ach-grant" aria-labelledby="ach-t-grant">
+                  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M32 14 6 25l26 11 26-11z" fill="#2F6B4F"/><path d="M17 30v10c0 4 7 8 15 8s15-4 15-8V30l-15 6z" fill="#4CAF7A"/><path d="M54 27v12" stroke="#B98A3E" stroke-width="3" stroke-linecap="round"/><circle cx="54" cy="41" r="3" fill="#B98A3E"/></svg>
+                </button>
+              </span>
+              <span class="ornament-title" id="ach-t-grant" data-i18n="achievements.grantTitle"></span>
+            </li>
+            <li class="ornament-item" data-ach="olymp">
+              <span class="ornament-hang">
+                <span class="string" aria-hidden="true"></span>
+                <button type="button" class="ornament" aria-expanded="false" aria-controls="ach-olymp" aria-labelledby="ach-t-olymp">
+                  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M20 12h24v14a12 12 0 0 1-24 0z" fill="#E8A33D"/><path d="M20 16h-8c0 9 4 14 10 15M44 16h8c0 9-4 14-10 15" fill="none" stroke="#E8A33D" stroke-width="4"/><path d="M28 38h8v8h-8z" fill="#B98A3E"/><rect x="19" y="46" width="26" height="7" rx="3" fill="#2F6B4F"/><text x="32" y="27" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Nunito, sans-serif">π</text></svg>
+                </button>
+              </span>
+              <span class="ornament-title" id="ach-t-olymp" data-i18n="achievements.olympTitle"></span>
+            </li>
+            <li class="ornament-item" data-ach="hacker">
+              <span class="ornament-hang">
+                <span class="string" aria-hidden="true"></span>
+                <button type="button" class="ornament ornament-dark" aria-expanded="false" aria-controls="ach-hacker" aria-labelledby="ach-t-hacker">
+                  <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false"><rect x="12" y="16" width="40" height="30" rx="5" fill="#2E2622"/><path d="M19 26l6 5-6 5M29 37h10" stroke="#8FE0B0" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M26 50h12" stroke="#CBBFB4" stroke-width="3" stroke-linecap="round"/></svg>
+                </button>
+              </span>
+              <span class="ornament-title" id="ach-t-hacker" data-i18n="achievements.hackerTitle"></span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="ach-panels">
+          <div class="ach-panel" id="ach-grant" hidden>
             <h3 data-i18n="achievements.grantTitle"></h3>
             <p data-i18n="achievements.grantText"></p>
             <span class="badge-status" data-i18n="achievements.unlocked"></span>
-          </li>
-          <li class="badge-card">
-            <span class="badge-icon" aria-hidden="true">
-              <svg viewBox="0 0 64 64"><path d="M20 10h24v14a12 12 0 0 1-24 0z" fill="#E8A33D"/><path d="M20 14h-8c0 9 4 14 10 15M44 14h8c0 9-4 14-10 15" fill="none" stroke="#E8A33D" stroke-width="4"/><path d="M28 36h8v10h-8z" fill="#B98A3E"/><rect x="18" y="46" width="28" height="8" rx="3" fill="#2F6B4F"/><text x="32" y="25" text-anchor="middle" font-size="12" font-weight="800" fill="#fff" font-family="Nunito, sans-serif">π</text></svg>
-            </span>
+          </div>
+          <div class="ach-panel" id="ach-olymp" hidden>
             <h3 data-i18n="achievements.olympTitle"></h3>
             <p data-i18n="achievements.olympText"></p>
             <span class="badge-status" data-i18n="achievements.unlocked"></span>
-          </li>
-          <li class="badge-card badge-terminal">
+          </div>
+          <div class="ach-panel ach-terminal" id="ach-hacker" hidden>
             <div class="term-bar" aria-hidden="true"><i></i><i></i><i></i></div>
             <h3 data-i18n="achievements.hackerTitle"></h3>
             <p data-i18n="achievements.hackerText"></p>
@@ -488,212 +626,339 @@
             <p class="term-output" aria-hidden="true"></p>
             <span class="term-status visually-hidden" role="status"></span>
             <span class="badge-status" data-i18n="achievements.unlocked"></span>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.7 EXTRACURRICULAR & WORK ===================== -->
-    <section class="section section-tint" id="activities" aria-labelledby="activities-title">
-      <div class="container">
-        <p class="kicker" data-i18n="activities.kicker"></p>
-        <h2 class="section-title" id="activities-title" data-i18n="activities.title"></h2>
-
-        <div class="activity-grid">
-          <article class="activity-card reveal" id="studgov">
-            <div class="confetti-layer" aria-hidden="true"></div>
-            <div class="sg-photos">
-              <img src="assets/img/studgov-workshop.jpg" width="960" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto1Alt">
-              <img src="assets/img/studgov-museum.jpg" width="960" height="720" loading="lazy" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto2Alt">
-            </div>
-            <h3 data-i18n="activities.sgTitle"></h3>
-            <p data-i18n="activities.sgText"></p>
-            <button type="button" class="btn btn-peach confetti-btn">✦ <span data-i18n="activities.sgButton"></span></button>
-          </article>
-
-          <article class="activity-card reveal" id="curator">
-            <div class="stairs" role="img" data-i18n-attr="aria-label:activities.curVizLabel">
-              <div class="stair s1"><span data-i18n="activities.curStep1"></span></div>
-              <div class="stair s2"></div>
-              <div class="stair s3"><span data-i18n="activities.curStep2"></span></div>
-              <div class="stair-mover"><span class="stair-marker"></span></div>
-            </div>
-            <h3 data-i18n="activities.curTitle"></h3>
-            <p class="card-sub" data-i18n="activities.curSub"></p>
-            <p data-i18n="activities.curText"></p>
-            <button type="button" class="btn btn-ghost stair-btn">↗ <span data-i18n="activities.curButton"></span></button>
-          </article>
+          </div>
         </div>
       </div>
+      <div class="garden-divider" data-seed="6"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.8 HOBBIES ===================== -->
-    <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+    <!-- ===================== EXTRACURRICULAR & WORK ===================== -->
+    <section class="section bg-mint" id="activities" aria-labelledby="activities-title">
       <div class="container">
-        <p class="kicker" data-i18n="hobbies.kicker"></p>
-        <h2 class="section-title" id="hobbies-title" data-i18n="hobbies.title"></h2>
+        <header class="section-head">
+          <p class="kicker" data-i18n="activities.kicker"></p>
+          <h2 class="section-title" id="activities-title" data-i18n="activities.title"></h2>
+          <p class="section-sub" data-i18n="activities.subtitle"></p>
+        </header>
 
-        <div class="hobby-grid">
-          <!-- Bookshelf -->
-          <div class="bookshelf-wrap">
-            <h3 class="sub-title" data-i18n="hobbies.shelfTitle"></h3>
-            <p class="hint" data-i18n="hobbies.shelfHint"></p>
-            <div class="shelf">
-              <span class="spine deco d1" aria-hidden="true"></span>
-              <button type="button" class="spine book" data-book="book1" aria-expanded="false" aria-controls="book-viewer">
-                <span data-i18n="hobbies.book1.title"></span>
-              </button>
-              <span class="spine deco d2" aria-hidden="true"></span>
-              <button type="button" class="spine book" data-book="book2" aria-expanded="false" aria-controls="book-viewer">
-                <span data-i18n="hobbies.book2.title"></span>
-              </button>
-              <span class="spine deco d3" aria-hidden="true"></span>
-              <span class="shelf-plant" aria-hidden="true"><svg><use href="#i-plant-sprout"/></svg></span>
-            </div>
-            <div class="shelf-board" aria-hidden="true"></div>
-
-            <div class="book-viewer" id="book-viewer" hidden>
-              <div class="open-book">
-                <div class="book-page page-right">
-                  <span class="book-label"></span>
-                  <h4 class="book-title"></h4>
-                  <p class="book-author"></p>
-                  <p class="book-note-label" data-i18n="hobbies.noteLabel"></p>
-                  <p class="book-note"></p>
-                  <button type="button" class="link-btn book-close" data-i18n="hobbies.closeBook"></button>
-                </div>
-                <div class="book-cover">
-                  <div class="cover-front" aria-hidden="true"><span class="cover-title"></span></div>
-                  <div class="cover-back">
-                    <!-- Original illustration: Gone with the Wind -->
-                    <svg class="book-art" data-art="book1" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-attr="aria-label:hobbies.book1.artLabel">
-                      <defs><linearGradient id="sunset" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F3A26B"/><stop offset=".55" stop-color="#F7C98B"/><stop offset="1" stop-color="#FBE7C4"/></linearGradient></defs>
-                      <rect width="200" height="260" fill="url(#sunset)"/>
-                      <circle cx="132" cy="150" r="30" fill="#FBE3B0" opacity=".9"/>
-                      <path d="M0 200c40-40 120-60 200-30v90H0z" fill="#A6452E"/>
-                      <path d="M0 225c60-25 130-25 200-5v40H0z" fill="#7B2D32"/>
-                      <path d="M70 175c2-26 1-46-4-62" stroke="#3A2A22" stroke-width="6" stroke-linecap="round" fill="none"/>
-                      <path d="M68 130l-16-12M67 120l14-14M66 112l-6-16" stroke="#3A2A22" stroke-width="3" stroke-linecap="round"/>
-                      <ellipse cx="62" cy="98" rx="30" ry="20" fill="#3F4A2E"/>
-                      <ellipse cx="80" cy="108" rx="20" ry="14" fill="#4E5B36"/>
-                      <ellipse cx="46" cy="112" rx="16" ry="11" fill="#4E5B36"/>
-                    </svg>
-                    <!-- Original illustration: Les Misérables -->
-                    <svg class="book-art" data-art="book2" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" role="img" data-i18n-attr="aria-label:hobbies.book2.artLabel" hidden>
-                      <defs><radialGradient id="glow" cx=".5" cy=".38" r=".5"><stop offset="0" stop-color="#FFF2C9"/><stop offset="1" stop-color="#2E3A4A" stop-opacity="0"/></radialGradient></defs>
-                      <rect width="200" height="260" fill="#2E3A4A"/>
-                      <circle cx="100" cy="100" r="95" fill="url(#glow)" opacity=".55"/>
-                      <g fill="#C9CED6">
-                        <path d="M58 120h16v80H58z"/><path d="M48 200h36l6 14H42z"/><ellipse cx="66" cy="120" rx="14" ry="4"/>
-                        <path d="M126 120h16v80h-16z"/><path d="M116 200h36l6 14h-48z"/><ellipse cx="134" cy="120" rx="14" ry="4"/>
-                      </g>
-                      <path d="M62 120v-26h8v26zM130 120v-26h8v26z" fill="#F5EEDD"/>
-                      <path class="flame" d="M66 92c-5-6-3-14 0-18 3 4 5 12 0 18z" fill="#F7C35C"/>
-                      <path class="flame" d="M134 92c-5-6-3-14 0-18 3 4 5 12 0 18z" fill="#F7C35C"/>
-                      <rect y="214" width="200" height="46" fill="#232D3A"/>
-                    </svg>
+        <ol class="act-timeline">
+          <li class="act-item reveal">
+            <span class="act-node" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34C6 17 17 6 34 6c0 17-11 28-28 28z" fill="#4CAF7A"/></svg></span>
+            <article class="activity-card" id="studgov">
+              <svg class="garland" viewBox="0 0 600 46" preserveAspectRatio="none" aria-hidden="true" focusable="false"></svg>
+              <div class="confetti-layer" aria-hidden="true"></div>
+              <div class="sg-grid">
+                <div class="slider" role="region" data-i18n-attr="aria-label:a11y.slider">
+                  <div class="slides">
+                    <figure class="slide">
+                      <img src="assets/img/studgov-workshop.jpg" width="960" height="720" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto1Alt">
+                    </figure>
+                    <figure class="slide">
+                      <img src="assets/img/studgov-museum.jpg" width="960" height="720" decoding="async" alt="" data-i18n-attr="alt:activities.sgPhoto2Alt">
+                    </figure>
                   </div>
+                  <button type="button" class="slide-btn slide-prev" data-i18n-attr="aria-label:a11y.prev">‹</button>
+                  <button type="button" class="slide-btn slide-next" data-i18n-attr="aria-label:a11y.next">›</button>
+                  <div class="slide-dots"></div>
+                  <p class="visually-hidden slide-status" aria-live="polite"></p>
                 </div>
+                <div class="sg-text">
+                  <h3 data-i18n="activities.sgTitle"></h3>
+                  <p class="sg-quote" data-i18n="activities.sgText"></p>
+                  <h4 class="did-title" data-i18n="activities.didTitle"></h4>
+                  <ul class="did-list" data-i18n-list="activities.sgDid"></ul>
+                  <button type="button" class="btn btn-peach confetti-btn">✦ <span data-i18n="activities.sgButton"></span></button>
+                </div>
+              </div>
+            </article>
+          </li>
+
+          <li class="act-item reveal">
+            <span class="act-node" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M6 34C6 17 17 6 34 6c0 17-11 28-28 28z" fill="#D9774A"/></svg></span>
+            <article class="activity-card" id="curator">
+              <div class="cur-grid">
+                <div class="cur-text">
+                  <h3 data-i18n="activities.curTitle"></h3>
+                  <p class="card-sub" data-i18n="activities.curSub"></p>
+                  <p data-i18n="activities.curText"></p>
+                  <button type="button" class="btn btn-ghost stair-btn">↗ <span data-i18n="activities.curButton"></span></button>
+                </div>
+                <div class="stairs" data-i18n-attr="aria-label:activities.curVizLabel" role="group">
+                  <ol class="steps">
+                    <li class="step" data-role="cur"><span class="role-tag" data-i18n="activities.curRole1"></span><span data-i18n="activities.cur1a"></span></li>
+                    <li class="step" data-role="cur"><span data-i18n="activities.cur1b"></span></li>
+                    <li class="step" data-role="cur"><span data-i18n="activities.cur1c"></span></li>
+                    <li class="step" data-role="coord"><span class="role-tag" data-i18n="activities.curRole2"></span><span data-i18n="activities.cur2a"></span></li>
+                    <li class="step" data-role="coord"><span data-i18n="activities.cur2b"></span></li>
+                    <li class="step" data-role="coord"><span data-i18n="activities.cur2c"></span></li>
+                  </ol>
+                  <span class="climber" aria-hidden="true"></span>
+                </div>
+              </div>
+            </article>
+          </li>
+        </ol>
+      </div>
+      <div class="garden-divider" data-seed="7" data-flower="35"></div>
+    </section>
+
+    <!-- ===================== BOOKSHELF ===================== -->
+    <section class="section bg-cream" id="books" aria-labelledby="books-title">
+      <div class="edge-deco" data-edge="8" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker" data-i18n="books.kicker"></p>
+          <h2 class="section-title" id="books-title" data-i18n="books.title"></h2>
+          <p class="section-sub" data-i18n="books.subtitle"></p>
+        </header>
+        <div class="books-meta">
+          <p class="genre"><span aria-hidden="true">📖</span> <span data-i18n="books.genre"></span></p>
+          <p class="hint" data-i18n="books.hint"></p>
+        </div>
+
+        <div class="bookcase">
+          <div class="shelf-scroll" role="group" data-i18n-attr="aria-label:books.shelfLabel">
+            <div class="shelf">
+              <span class="bookend" aria-hidden="true"></span>
+              <button type="button" class="book" data-book="b1" style="--c:#7B2D32;--h:196px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b1.title"></span></button>
+              <button type="button" class="book" data-book="b2" style="--c:#34465C;--h:178px;--w:58px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b2.title"></span></button>
+              <button type="button" class="book" data-book="b3" style="--c:#7E9C84;--h:184px;--w:48px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b3.title"></span></button>
+              <button type="button" class="book" data-book="b4" style="--c:#6E4A6B;--h:170px;--w:46px" aria-expanded="false" aria-controls="book-viewer"><span class="ribbon" aria-hidden="true"></span><span class="spine-title" data-i18n="books.b4.title"></span></button>
+              <button type="button" class="book" data-book="b5" style="--c:#9C6B2E;--h:190px;--w:54px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b5.title"></span></button>
+              <button type="button" class="book" data-book="b6" style="--c:#3F6B57;--h:204px;--w:70px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b6.title"></span></button>
+              <button type="button" class="book" data-book="b7" style="--c:#2E3550;--h:182px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b7.title"></span></button>
+              <button type="button" class="book" data-book="b8" style="--c:#A9553A;--h:174px;--w:56px" aria-expanded="false" aria-controls="book-viewer"><span class="spine-title" data-i18n="books.b8.title"></span></button>
+              <span class="bookend" aria-hidden="true"></span>
+              <div class="cat-spot">
+                <p class="cat-bubble" aria-live="polite"></p>
+                <button type="button" class="shelf-cat" data-i18n-attr="aria-label:books.catLabel">
+                  <svg viewBox="0 0 120 80" aria-hidden="true" focusable="false">
+                    <path class="cat-tail" d="M96 64c14 2 20-8 16-16" fill="none" stroke="#C98B5A" stroke-width="7" stroke-linecap="round"/>
+                    <ellipse cx="62" cy="58" rx="40" ry="20" fill="#E0A070"/>
+                    <path d="M40 46c4-8 10-12 18-12" stroke="#C98B5A" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <circle cx="30" cy="46" r="18" fill="#E0A070"/>
+                    <path d="M16 36l2-14 10 9zM34 31l10-9 2 14z" fill="#E0A070"/>
+                    <path d="M19 33l1-7 5 4zM37 30l5-4 1 7z" fill="#F4C7B0"/>
+                    <path class="cat-eye-closed" d="M22 46q3 3 6 0M33 46q3 3 6 0" stroke="#5A3A2A" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    <g class="cat-eye-open"><circle cx="25" cy="45" r="2.6" fill="#3A2A22"/><circle cx="36" cy="45" r="2.6" fill="#3A2A22"/></g>
+                    <path d="M29 51l1.5 1.5L32 51" stroke="#5A3A2A" stroke-width="1.6" fill="none"/>
+                    <circle cx="30" cy="50" r="1.4" fill="#D7837A"/>
+                    <text class="cat-z" x="50" y="20" font-size="13" font-weight="800" fill="#8A6A58" font-family="Nunito, sans-serif">z</text>
+                    <text class="cat-z cat-z2" x="60" y="10" font-size="10" font-weight="800" fill="#8A6A58" font-family="Nunito, sans-serif">z</text>
+                  </svg>
+                </button>
               </div>
             </div>
           </div>
+          <div class="shelf-board" aria-hidden="true"></div>
+          <p class="swipe-hint" aria-hidden="true">⇠ <span data-i18n="books.swipe"></span> ⇢</p>
+        </div>
 
-          <!-- Baking corner -->
-          <div class="bake-wrap">
-            <h3 class="sub-title" data-i18n="hobbies.bakeTitle"></h3>
+        <div class="book-viewer" id="book-viewer" hidden>
+          <div class="open-book">
+            <div class="book-page page-right">
+              <span class="book-label" hidden></span>
+              <h3 class="book-title" tabindex="-1"></h3>
+              <p class="book-author"></p>
+              <p class="book-note-label" data-i18n="books.noteLabel"></p>
+              <p class="book-note"></p>
+              <button type="button" class="link-btn book-close" data-i18n="books.closeBook"></button>
+            </div>
+            <div class="book-cover">
+              <div class="cover-front" aria-hidden="true"><span class="cover-title"></span></div>
+              <div class="cover-back"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="garden-divider" data-seed="8"></div>
+    </section>
+
+    <!-- ===================== BAKING CORNER ===================== -->
+    <section class="section bg-mint" id="baking" aria-labelledby="baking-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="kicker" data-i18n="baking.kicker"></p>
+          <h2 class="section-title" id="baking-title" data-i18n="baking.title"></h2>
+          <p class="section-sub" data-i18n="baking.subtitle"></p>
+        </header>
+
+        <div class="bake-layout">
+          <div class="oven-card">
             <div class="oven" id="oven">
-              <svg viewBox="0 0 240 270" role="img" data-i18n-attr="aria-label:hobbies.ovenLabel">
-                <g class="steam" fill="none" stroke="#C7B9AE" stroke-width="3" stroke-linecap="round">
-                  <path d="M90 232c-6-8 6-12 0-20"/><path d="M120 228c-6-8 6-12 0-20"/><path d="M150 232c-6-8 6-12 0-20"/>
+              <svg viewBox="0 0 260 210" role="img" data-i18n-attr="aria-label:baking.ovenLabel">
+                <g class="mouse">
+                  <path d="M196 196c-2-10 6-16 16-16s18 6 18 16z" fill="#B9A99E"/>
+                  <circle cx="226" cy="184" r="6" fill="#B9A99E"/><circle cx="227" cy="183" r="3" fill="#F4C7B0"/>
+                  <circle cx="230" cy="191" r="1.6" fill="#3A2A22"/><circle cx="235" cy="194" r="1.6" fill="#D7837A"/>
+                  <path d="M196 194c-8 0-12 6-18 4" stroke="#B9A99E" stroke-width="2.4" fill="none" stroke-linecap="round"/>
                 </g>
-                <rect x="30" y="20" width="180" height="170" rx="22" fill="#F6C9AE"/>
-                <rect x="30" y="20" width="180" height="36" rx="18" fill="#EDB496"/>
-                <circle cx="60" cy="38" r="9" fill="#fff"/><circle cx="86" cy="38" r="9" fill="#fff"/>
-                <g transform="translate(176 38)">
+                <rect x="20" y="8" width="180" height="180" rx="22" fill="#F6C9AE"/>
+                <rect x="20" y="8" width="180" height="36" rx="18" fill="#EDB496"/>
+                <circle cx="50" cy="26" r="9" fill="#fff"/><circle cx="76" cy="26" r="9" fill="#fff"/>
+                <g transform="translate(166 26)">
                   <circle r="12" fill="#fff"/>
                   <path class="timer-hand" d="M0 0V-8" stroke="#7B2D32" stroke-width="3" stroke-linecap="round"/>
                 </g>
-                <rect x="50" y="70" width="140" height="100" rx="14" fill="#6B4A3A"/>
-                <rect class="oven-light" x="58" y="78" width="124" height="84" rx="10" fill="#F7C35C"/>
-                <rect x="58" y="78" width="124" height="84" rx="10" fill="none" stroke="#3A2A22" stroke-opacity=".25" stroke-width="2"/>
-                <rect x="70" y="60" width="100" height="6" rx="3" fill="#3A2A22" opacity=".5"/>
-                <g class="tray">
-                  <rect x="64" y="248" width="112" height="8" rx="4" fill="#8A6A58"/>
-                  <path d="M76 248c0-12 22-12 22 0z" fill="#D9934B"/>
-                  <path d="M109 248c0-13 22-13 22 0z" fill="#C97F3D"/>
-                  <path d="M142 248c0-12 22-12 22 0z" fill="#D9934B"/>
-                  <path d="M82 242q5-3 10 0M115 241q5-3 10 0M148 242q5-3 10 0" stroke="#FBE7C4" stroke-width="2" fill="none" stroke-linecap="round"/>
+                <rect x="60" y="50" width="100" height="6" rx="3" fill="#3A2A22" opacity=".45"/>
+                <rect x="38" y="62" width="144" height="108" rx="14" fill="#6B4A3A"/>
+                <rect class="oven-light" x="46" y="70" width="128" height="92" rx="10" fill="#F7C35C"/>
+                <g class="steam" fill="none" stroke="#FFF7EC" stroke-width="3" stroke-linecap="round">
+                  <path d="M84 132c-6-8 6-12 0-20"/><path d="M110 128c-6-8 6-12 0-20"/><path d="M136 132c-6-8 6-12 0-20"/>
                 </g>
-                <rect x="38" y="190" width="164" height="10" rx="5" fill="#EDB496"/>
+                <g class="tray">
+                  <rect x="44" y="164" width="132" height="8" rx="4" fill="#8A6A58"/>
+                  <svg class="tray-bake" x="60" y="118" width="100" height="50" viewBox="0 0 120 80"></svg>
+                </g>
+                <circle class="crumb" cx="224" cy="198" r="2.6" fill="#C97F3D"/>
+                <rect x="28" y="188" width="164" height="10" rx="5" fill="#EDB496"/>
               </svg>
             </div>
             <button type="button" class="btn btn-primary bake-btn"></button>
-            <p class="bake-message" aria-live="polite"></p>
+            <p class="bake-result" aria-live="polite"></p>
+            <blockquote class="relax"><p data-i18n="baking.relax"></p></blockquote>
+          </div>
+
+          <div class="bake-cards-wrap">
+            <h3 class="sub-title" data-i18n="baking.cardsTitle"></h3>
+            <p class="hint" data-i18n="baking.cardsHint"></p>
+            <ul class="bake-cards">
+              <li><button type="button" class="bake-card" data-bake="cinnamon" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.cinnamon.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.cinnamon.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+              <li><button type="button" class="bake-card" data-bake="napoleon" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.napoleon.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.napoleon.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+              <li><button type="button" class="bake-card" data-bake="cookies" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.cookies.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.cookies.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+              <li><button type="button" class="bake-card" data-bake="cupcakes" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.cupcakes.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.cupcakes.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+              <li><button type="button" class="bake-card" data-bake="charlotte" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.charlotte.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.charlotte.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+              <li><button type="button" class="bake-card" data-bake="brownies" aria-pressed="false"><span class="bake-inner"><span class="bake-front"><span class="bake-art" aria-hidden="true"></span><span class="bake-name" data-i18n="baking.items.brownies.name"></span></span><span class="bake-back"><span class="why-label" data-i18n="baking.whyLabel"></span><span class="bake-why" data-i18n="baking.items.brownies.why"></span><span class="flip-back" data-i18n="baking.flipBack"></span></span></span></button></li>
+            </ul>
           </div>
         </div>
+
+        <div class="gallery">
+          <h3 class="sub-title" data-i18n="baking.galleryTitle"></h3>
+          <ul class="gallery-grid">
+            <li><figure class="gallery-item"><img src="assets/img/baking-1.jpg" width="800" height="600" loading="lazy" decoding="async" alt="" data-n="1"></figure></li>
+            <li><figure class="gallery-item"><img src="assets/img/baking-2.jpg" width="800" height="600" loading="lazy" decoding="async" alt="" data-n="2"></figure></li>
+            <li><figure class="gallery-item"><img src="assets/img/baking-3.jpg" width="800" height="600" loading="lazy" decoding="async" alt="" data-n="3"></figure></li>
+          </ul>
+        </div>
       </div>
+      <div class="garden-divider" data-seed="9" data-flower="50"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
-
-    <!-- ===================== 4.9 ROADMAP ===================== -->
-    <section class="section section-tint" id="plans" aria-labelledby="plans-title">
+    <!-- ===================== ROADMAP ===================== -->
+    <section class="section bg-trail" id="plans" aria-labelledby="plans-title">
+      <div class="edge-deco" data-edge="10" aria-hidden="true"></div>
       <div class="container">
-        <p class="kicker" data-i18n="plans.kicker"></p>
-        <h2 class="section-title" id="plans-title" data-i18n="plans.title"></h2>
+        <header class="section-head">
+          <p class="kicker" data-i18n="plans.kicker"></p>
+          <h2 class="section-title" id="plans-title" data-i18n="plans.title"></h2>
+          <p class="section-sub" data-i18n="plans.subtitle"></p>
+        </header>
 
-        <div class="roadmap" id="roadmap">
-          <svg class="road-svg" aria-hidden="true" focusable="false">
-            <path class="road-base"/>
-            <path class="road-draw"/>
-          </svg>
-          <ol class="milestones">
-            <li class="milestone"><span class="ms-node" aria-hidden="true">1</span><div class="ms-card"><p class="ms-step" data-i18n="plans.s1"></p><p data-i18n="plans.t1"></p></div></li>
-            <li class="milestone"><span class="ms-node" aria-hidden="true">2</span><div class="ms-card"><p class="ms-step" data-i18n="plans.s2"></p><p data-i18n="plans.t2"></p></div></li>
-            <li class="milestone"><span class="ms-node" aria-hidden="true">3</span><div class="ms-card"><p class="ms-step" data-i18n="plans.s3"></p><p data-i18n="plans.t3"></p></div></li>
-            <li class="milestone"><span class="ms-node" aria-hidden="true">★</span><div class="ms-card"><p class="ms-step" data-i18n="plans.s4"></p><p data-i18n="plans.t4"></p></div></li>
+        <div class="trail" id="trail">
+          <svg class="trail-svg" aria-hidden="true" focusable="false"><path class="trail-base"/><path class="trail-walked"/></svg>
+          <span class="firefly" style="--x:8%;--y:20%;--d:0s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:92%;--y:40%;--d:-2s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:12%;--y:70%;--d:-3.5s" aria-hidden="true"></span>
+          <span class="firefly" style="--x:88%;--y:85%;--d:-1s" aria-hidden="true"></span>
+          <ol class="signs">
+            <li class="sign"><span class="sign-node" aria-hidden="true">1</span><div class="sign-board"><p class="sign-step" data-i18n="plans.s1"></p><p class="sign-text" data-i18n="plans.t1"></p></div></li>
+            <li class="sign"><span class="sign-node" aria-hidden="true">2</span><div class="sign-board"><p class="sign-step" data-i18n="plans.s2"></p><p class="sign-text" data-i18n="plans.t2"></p></div></li>
+            <li class="sign"><span class="sign-node" aria-hidden="true">3</span><div class="sign-board"><p class="sign-step" data-i18n="plans.s3"></p><p class="sign-text" data-i18n="plans.t3"></p></div></li>
+            <li class="sign"><span class="sign-node" aria-hidden="true">★</span><div class="sign-board"><p class="sign-step" data-i18n="plans.s4"></p><p class="sign-text" data-i18n="plans.t4"></p></div></li>
           </ol>
+          <span class="walker" aria-hidden="true">
+            <svg viewBox="0 0 40 60">
+              <g class="leg leg-l"><path d="M17 42v14" stroke="#5A3A2A" stroke-width="3.4" stroke-linecap="round"/></g>
+              <g class="leg leg-r"><path d="M23 42v14" stroke="#5A3A2A" stroke-width="3.4" stroke-linecap="round"/></g>
+              <path d="M11 44l4-20h10l4 20z" fill="#F6C9AE"/>
+              <path d="M14 34h12" stroke="#4CAF7A" stroke-width="2"/>
+              <path d="M10 8c0-6 5-8 10-8s10 3 10 9v16c0 2-2 3-3 1l-1-12H14l-1 12c-1 2-3 1-3-1z" fill="#3A2A22"/>
+              <circle cx="20" cy="12" r="7.5" fill="#F3D2B8"/>
+              <path d="M12.5 10c2-5 13-5 15 0-4-2-11-2-15 0z" fill="#3A2A22"/>
+              <circle cx="17.5" cy="13" r="1" fill="#3A2A22"/><circle cx="22.5" cy="13" r="1" fill="#3A2A22"/>
+              <path d="M18 16q2 1.6 4 0" stroke="#C26A5A" stroke-width="1" fill="none" stroke-linecap="round"/>
+            </svg>
+          </span>
         </div>
       </div>
+      <div class="garden-divider" data-seed="11"></div>
     </section>
 
-    <div class="ornament-divider" aria-hidden="true"></div>
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section bg-cream" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section-head section-head--center">
+          <p class="kicker" data-i18n="contact.kicker"></p>
+          <h2 class="section-title" id="contact-title" data-i18n="contact.title"></h2>
+          <p class="section-sub" data-i18n="contact.subtitle"></p>
+        </header>
 
-    <!-- ===================== 4.10 CONTACT ===================== -->
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <div class="container contact-wrap">
-        <p class="kicker" data-i18n="contact.kicker"></p>
-        <h2 class="section-title" id="contact-title" data-i18n="contact.title"></h2>
-        <p class="section-sub" data-i18n="contact.text"></p>
-
-        <div class="contact-cards">
-          <div class="contact-card">
-            <p class="contact-label" data-i18n="contact.emailLabel"></p>
-            <a class="contact-value" href="mailto:sa_ibragimova@kbtu.kz" id="email-link">sa_ibragimova@kbtu.kz</a>
-            <button type="button" class="btn btn-ghost copy-btn" data-copy="sa_ibragimova@kbtu.kz" data-i18n="contact.copy"></button>
+        <div class="contact-layout">
+          <div class="mailbox" aria-hidden="true">
+            <svg viewBox="0 0 220 220">
+              <path d="M104 220V120h16v100z" fill="#8A6A58"/>
+              <path d="M60 210c10-14 30-14 40-4M124 206c10-12 30-12 40 2" stroke="#4CAF7A" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <g class="letter">
+                <rect x="88" y="74" width="48" height="32" rx="3" fill="#fff" stroke="#D9C2A3" stroke-width="2"/>
+                <path d="M88 76l24 16 24-16" fill="none" stroke="#D9C2A3" stroke-width="2"/>
+                <circle cx="112" cy="94" r="4" fill="#D9774A"/>
+              </g>
+              <path d="M50 120V86c0-22 18-38 40-38h46c22 0 34 16 34 38v34z" fill="#A8D5BA"/>
+              <path d="M50 120V86c0-22 18-38 40-38s40 16 40 38v34z" fill="#4CAF7A"/>
+              <path d="M70 88c0-12 9-20 20-20s20 8 20 20" fill="none" stroke="#2F6B4F" stroke-width="3"/>
+              <g class="flag">
+                <path d="M172 112V64" stroke="#7B2D32" stroke-width="5" stroke-linecap="round"/>
+                <path d="M172 64h26v16h-26z" fill="#D9574C"/>
+              </g>
+              <circle cx="172" cy="112" r="4" fill="#5A3A2A"/>
+            </svg>
           </div>
-          <div class="contact-card">
-            <p class="contact-label" data-i18n="contact.githubLabel"></p>
-            <a class="contact-value" href="https://github.com/sabinaibragimova23" target="_blank" rel="noopener noreferrer">github.com/sabinaibragimova23<span class="visually-hidden" data-i18n="a11y.newTab"></span></a>
+          <div class="contact-main">
+            <p class="contact-text" data-i18n="contact.text"></p>
+            <div class="contact-cards">
+              <div class="contact-card">
+                <p class="contact-label" data-i18n="contact.emailLabel"></p>
+                <a class="contact-value" href="mailto:sa_ibragimova@kbtu.kz">sa_ibragimova@kbtu.kz</a>
+                <button type="button" class="btn btn-ghost copy-btn" data-copy="sa_ibragimova@kbtu.kz" data-i18n="contact.copy"></button>
+              </div>
+              <div class="contact-card">
+                <p class="contact-label" data-i18n="contact.githubLabel"></p>
+                <a class="contact-value" href="https://github.com/sabinaibragimova23" target="_blank" rel="noopener noreferrer">github.com/sabinaibragimova23<span class="visually-hidden" data-i18n="a11y.newTab"></span></a>
+              </div>
+            </div>
+            <aside class="privacy" aria-labelledby="privacy-title">
+              <h3 id="privacy-title" data-i18n="contact.privacyTitle"></h3>
+              <p data-i18n="contact.privacy"></p>
+            </aside>
           </div>
         </div>
-
-        <aside class="privacy" aria-labelledby="privacy-title">
-          <h3 id="privacy-title" data-i18n="contact.privacyTitle"></h3>
-          <p data-i18n="contact.privacy"></p>
-        </aside>
       </div>
     </section>
   </main>
 
   <!-- ===================== FOOTER ===================== -->
   <footer class="site-footer">
+    <svg class="footer-scene" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+      <path d="M0 80 C 200 60 400 70 600 76 S 1000 62 1200 74 V120 H0z" class="f-grass"/>
+      <g class="f-fence" stroke-linecap="round">
+        <path d="M40 86H360M40 100H360" stroke-width="5"/>
+        <path d="M60 110V72M100 110V72M140 110V72M180 110V72M220 110V72M260 110V72M300 110V72M340 110V72" stroke-width="9"/>
+      </g>
+      <g transform="translate(930 22)">
+        <path d="M0 40 L40 6 L80 40z" fill="#C97F6A"/>
+        <rect x="8" y="38" width="64" height="48" fill="#F6E3CC"/>
+        <rect x="32" y="58" width="16" height="28" rx="2" fill="#8A6A58"/>
+        <rect class="f-window" x="14" y="48" width="14" height="14" rx="2"/>
+        <rect class="f-window" x="54" y="48" width="14" height="14" rx="2"/>
+        <rect x="54" y="0" width="10" height="20" fill="#A9553A"/>
+      </g>
+      <g><path d="M480 96v-18M520 98v-14M760 96v-20M820 98v-14M1120 96v-18" stroke="#4CAF7A" stroke-width="3"/>
+        <circle cx="480" cy="76" r="6" fill="#F4B7A0"/><circle cx="520" cy="82" r="5" fill="#F6D28B"/><circle cx="760" cy="74" r="6" fill="#D9A7C7"/><circle cx="820" cy="82" r="5" fill="#F4B7A0"/><circle cx="1120" cy="76" r="6" fill="#B9D7F0"/></g>
+      <g fill="#6CC294"><circle cx="420" cy="82" r="16"/><circle cx="440" cy="86" r="12"/><circle cx="1060" cy="84" r="14"/><circle cx="660" cy="86" r="13"/></g>
+    </svg>
     <div class="container footer-inner">
-      <p><span class="footer-copy" data-i18n="footer.copy"></span> · <span data-i18n="footer.built"></span></p>
+      <p><span data-i18n="footer.copy"></span> · <span data-i18n="footer.built"></span></p>
       <div class="lang-switch" role="group" data-i18n-attr="aria-label:a11y.langGroup">
         <button type="button" data-lang="kk" lang="kk">KZ</button>
         <button type="button" data-lang="ru" lang="ru">RU</button>
