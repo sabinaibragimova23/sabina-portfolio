@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "Sabina — Information Systems student & future Data Engineer",
+    "description": "Hi, I'm Sabina, a 3rd-year Information Systems student at KBTU in Almaty. Data, databases, machine learning, classic novels and home baking."
+  },
+  "a11y": {
+    "skip": "Skip to main content",
+    "mainNav": "Main navigation",
+    "menuOpen": "Open menu",
+    "menuClose": "Close menu",
+    "langGroup": "Choose language",
+    "backToTop": "Back to top",
+    "close": "Close",
+    "newTab": "(opens in a new tab)",
+    "home": "Sabina — back to the start"
+  },
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "subjects": "Subjects",
+    "projects": "Projects",
+    "skills": "Skills",
+    "achievements": "Achievements",
+    "activities": "Activities",
+    "hobbies": "Hobbies",
+    "plans": "Plans",
+    "contact": "Contact"
+  },
+  "hero": {
+    "greeting": "Hi, I'm",
+    "name": "Sabina",
+    "typing": [
+      "Information Systems student at KBTU",
+      "Future Data Engineer",
+      "Classic literature lover",
+      "Home baker"
+    ],
+    "typingSr": "Information Systems student at KBTU, future Data Engineer, classic literature lover and home baker.",
+    "intro": "Hi! I'm Sabina, a 3rd-year Information Systems student at KBTU. I love finding meaning in data, getting lost in classic novels and baking something sweet on weekends.",
+    "ctaProjects": "See my projects",
+    "ctaContact": "Contact me",
+    "photoAlt": "Portrait of Sabina",
+    "placeholderAlt": "Illustrated placeholder: the letter S surrounded by leaves"
+  },
+  "about": {
+    "kicker": "About me",
+    "title": "A little about me",
+    "family": "I grew up in a family of five and I'm one of three sisters. Growing up with two sisters taught me teamwork, patience and how to share the last piece of cake.",
+    "language": "Uyghur is my mother tongue, which is why this site also speaks Uyghur.",
+    "photoAlt": "Sabina taking a selfie indoors",
+    "eduTitle": "Education",
+    "eduHint": "Scroll to watch my path draw itself.",
+    "schoolWhen": "School years",
+    "schoolTitle": "School-Gymnasium No. 118",
+    "schoolMeta": "Zhetysu district, Almaty · Physics & mathematics track",
+    "schoolNote": "Where I fell in love with numbers and logic.",
+    "kbtuWhen": "2024 — now",
+    "kbtuTitle": "Kazakh-British Technical University (KBTU)",
+    "kbtuMeta": "Information Systems · now in 3rd year",
+    "kbtuNote": "Studying on a grant.",
+    "chipGrant": "Grant",
+    "chipMath": "Physics & math"
+  },
+  "subjects": {
+    "kicker": "Learning portfolio",
+    "title": "Subjects I enjoy",
+    "subtitle": "Tap a card to see why I love it.",
+    "flipHint": "See why",
+    "back": "Back",
+    "why": "Why I love it",
+    "pp": {
+      "title": "PP1 / PP2",
+      "desc": "Programming Principles: Python and C++ foundations.",
+      "why": "This is where I wrote my first real programs and learned to break big problems into small steps.",
+      "toggle": "Code language",
+      "vizLabel": "A tiny code editor typing a short program"
+    },
+    "dm": {
+      "title": "Data Mining",
+      "desc": "Studying it right now.",
+      "why": "I love the moment when hidden patterns appear in a messy dataset, and it is the closest subject to my dream of becoming a data engineer.",
+      "cluster": "Find clusters",
+      "scatter": "Scatter again",
+      "vizLabel": "Scattered points that group into three coloured clusters"
+    },
+    "stats": {
+      "title": "Statistics",
+      "desc": "Distributions, probability and reasoning with data.",
+      "why": "Statistics turns uncertainty into numbers you can reason about.",
+      "replay": "Draw again",
+      "vizLabel": "A bell curve drawing itself above rising bars"
+    },
+    "db": {
+      "title": "Databases",
+      "desc": "Tables, keys and tidy data models.",
+      "why": "I like order and structure, and a well-designed schema feels like a tidy bookshelf.",
+      "hint": "Hover a table to see its links.",
+      "vizLabel": "Three small tables linked by relationship lines, like an ER diagram"
+    },
+    "la": {
+      "title": "Linear Algebra",
+      "desc": "Vectors, matrices and transformations.",
+      "why": "It continues my physics-and-math school path; vectors and matrices are the hidden language behind machine learning.",
+      "rotate": "Rotate",
+      "shear": "Shear",
+      "reset": "Reset",
+      "vizLabel": "A grid transformed by a 2×2 matrix"
+    }
+  },
+  "projects": {
+    "kicker": "Things I've built",
+    "title": "Projects",
+    "subtitle": "Open a card to read more.",
+    "open": "Read more",
+    "github": "View on GitHub",
+    "roleLabel": "My role",
+    "taxi": {
+      "title": "Mini Taxi Almaty",
+      "summary": "A taxi service project where I mainly work on the database.",
+      "role": "Database design and data model",
+      "details": "Mini Taxi Almaty is a team project about a taxi service. My main part is the database: I design the structure and the data model that the rest of the project relies on.",
+      "vizLabel": "A cartoon taxi driving along a dotted route between two map pins"
+    },
+    "smoke": {
+      "title": "Smoking Status Prediction",
+      "summary": "A machine learning project that predicts smoking status.",
+      "role": "Team lead",
+      "details": "A team machine learning project that predicts a person's smoking status. I'm the team lead: I keep us aligned and help the work move forward step by step.",
+      "badge": "Team lead",
+      "vizLabel": "An animated prediction ring with a team-lead badge"
+    },
+    "tags": {
+      "databases": "Databases",
+      "team": "Team project",
+      "ml": "Machine Learning",
+      "lead": "Team lead"
+    }
+  },
+  "skills": {
+    "kicker": "Skills",
+    "title": "My skill garden",
+    "subtitle": "Grown plants are skills I use with confidence; sprouts are the ones I'm growing right now.",
+    "filterLabel": "Filter skills",
+    "all": "All",
+    "confident": "Confident",
+    "learning": "Learning",
+    "grownList": "Grown",
+    "sproutList": "Sprouts",
+    "statusGrown": "confident",
+    "statusSprout": "currently learning",
+    "names": {
+      "python": "Python",
+      "sql": "SQL",
+      "cpp": "C++",
+      "java": "Java",
+      "html": "HTML",
+      "css": "CSS",
+      "figma": "Figma",
+      "c": "C",
+      "agile": "Agile practices",
+      "cyber": "Cybersecurity"
+    }
+  },
+  "achievements": {
+    "kicker": "Milestones",
+    "title": "Achievements",
+    "unlocked": "Unlocked",
+    "grantTitle": "Studying on a grant",
+    "grantText": "Kazakh-British Technical University, Information Systems.",
+    "olympTitle": "Math olympiad winner",
+    "olympText": "Winner of school mathematics olympiads.",
+    "hackerTitle": "White Hacker course",
+    "hackerText": "Completed an ethical hacking course, and I keep learning cybersecurity.",
+    "hackerCmd": "run white_hacker",
+    "hackerHint": "Press to run",
+    "hackerResult": "> access granted ✓"
+  },
+  "activities": {
+    "kicker": "Beyond the classroom",
+    "title": "Extracurricular & work",
+    "sgTitle": "KBTU Student Government",
+    "sgText": "We decorated the campus and organized celebrations like Nauryz Rave; I loved seeing the university come alive.",
+    "sgButton": "Celebrate!",
+    "sgPhoto1Alt": "Student Government members sewing bags from ornamental fabric",
+    "sgPhoto2Alt": "Student Government team in front of the D. A. Kunaev Museum in Almaty",
+    "curTitle": "Curator, History of Kazakhstan",
+    "curSub": "UNT preparation",
+    "curText": "I help students prepare for the UNT in History of Kazakhstan, and I was promoted to Coordinator of the Academic Department.",
+    "curStep1": "Curator",
+    "curStep2": "Coordinator",
+    "curButton": "Climb again",
+    "curVizLabel": "A staircase where a marker steps up from Curator to Coordinator of the Academic Department"
+  },
+  "hobbies": {
+    "kicker": "Hobbies",
+    "title": "Books & baking",
+    "shelfTitle": "My bookshelf",
+    "shelfHint": "Pick a book to open it.",
+    "noteLabel": "My note",
+    "closeBook": "Close book",
+    "book1": {
+      "title": "Gone with the Wind",
+      "author": "Margaret Mitchell",
+      "label": "All-time favourite",
+      "note": "A heroine who never gives up, no matter how many times life knocks her down.",
+      "artLabel": "Illustration: a lone tree on a red-earth hill at sunset"
+    },
+    "book2": {
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "label": "Just finished",
+      "note": "A huge story about mercy, justice and second chances.",
+      "artLabel": "Illustration: a pair of silver candlesticks with a soft glow"
+    },
+    "bakeTitle": "Baking corner",
+    "bakeButton": "Bake",
+    "baking": "Baking…",
+    "bakeAgain": "Bake again",
+    "bakeMessage": "Baking is my way to relax: measuring, mixing and waiting is a little like running an experiment.",
+    "ovenLabel": "A cute oven with a timer; pastries slide out when they are ready"
+  },
+  "plans": {
+    "kicker": "Future plans",
+    "title": "My roadmap",
+    "s1": "Now",
+    "t1": "Information Systems student building skills in data, databases and machine learning.",
+    "s2": "Next",
+    "t2": "Looking for internships, for example within the Astana Hub ecosystem.",
+    "s3": "Goal",
+    "t3": "Become a Data Engineer.",
+    "s4": "Dream",
+    "t4": "A Master's degree in the USA or in Kazakhstan."
+  },
+  "contact": {
+    "kicker": "Contact",
+    "title": "Let's talk",
+    "text": "I'm looking for internships and always happy to meet new people. Write to me anytime!",
+    "emailLabel": "Email",
+    "copy": "Copy email",
+    "copied": "Copied!",
+    "copyFail": "Couldn't copy. Please select the address and copy it manually.",
+    "githubLabel": "GitHub",
+    "privacyTitle": "Privacy",
+    "privacy": "This site uses no cookies and no trackers. The only thing stored in your browser is the language you choose."
+  },
+  "footer": {
+    "copy": "© {year} Sabina",
+    "built": "Built with AI-assisted development"
+  }
+}
