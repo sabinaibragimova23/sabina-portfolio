@@ -195,6 +195,8 @@ main:focus { outline: none; }
 .lang-switch button:hover { background: var(--green-tint); }
 .lang-switch button[aria-pressed="true"] { background: var(--green-dark); color: #fff; }
 .lang-switch--menu { display: none; }
+/* Mobile menu open: the page behind does not scroll */
+html.menu-lock, html.menu-lock body { overflow: hidden; }
 
 .menu-toggle {
   display: none; width: 46px; height: 46px; border-radius: 50%; border: 1.5px solid var(--green-soft); background: var(--surface);

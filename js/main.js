@@ -158,11 +158,28 @@
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', t(open ? 'a11y.menuClose' : 'a11y.menuOpen'));
       nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('menu-lock', open); // stop the page behind from scrolling
+      if (open) { var first = $('a', nav); if (first) first.focus(); }
     }
     var isOpen = function () { return toggle.getAttribute('aria-expanded') === 'true'; };
+    // Focus cycle while open: menu links, menu language buttons, then the toggle (to close it).
+    function trapItems() { return $$('a, button', nav).concat(toggle); }
     toggle.addEventListener('click', function () { setOpen(!isOpen()); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); } });
+    document.addEventListener('keydown', function (e) {
+      if (!isOpen()) return;
+      if (e.key === 'Escape') { setOpen(false); toggle.focus(); return; }
+      if (e.key !== 'Tab') return;
+      var items = trapItems();
+      var i = items.indexOf(document.activeElement);
+      e.preventDefault();
+      var next = i === -1 ? 0 : (i + (e.shiftKey ? -1 : 1) + items.length) % items.length;
+      items[next].focus();
+    });
+    // Close when focus (or a tap) lands anywhere outside the menu and its toggle.
+    function outside(target) { return !nav.contains(target) && !toggle.contains(target); }
+    document.addEventListener('focusin', function (e) { if (isOpen() && outside(e.target)) setOpen(false); });
+    document.addEventListener('pointerdown', function (e) { if (isOpen() && outside(e.target)) setOpen(false); });
     window.matchMedia('(min-width: 1280px)').addEventListener('change', function (e) { if (e.matches) setOpen(false); });
     onLang(function () { toggle.setAttribute('aria-label', t(isOpen() ? 'a11y.menuClose' : 'a11y.menuOpen')); });
 
@@ -1078,6 +1095,7 @@
     var btn = $('.confetti-btn', card);
     btn.addEventListener('click', function () {
       replayClass(garland, 'is-lit');
+      if (reduced()) return; // reduced motion: the garland lights up, no confetti pieces are created
       var lr = layer.getBoundingClientRect();
       var br = btn.getBoundingClientRect();
       var ox = br.left - lr.left + br.width / 2;
@@ -1094,17 +1112,11 @@
         var dx = Math.cos(angle) * dist;
         var dy = Math.sin(angle) * dist;
         var spin = (Math.random() * 2 - 1) * 260;
-        var anim;
-        if (reduced()) {
-          piece.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
-          anim = piece.animate([{ opacity: 0 }, { opacity: 1, offset: 0.2 }, { opacity: 0 }], { duration: 1200 });
-        } else {
-          anim = piece.animate([
+        var anim = piece.animate([
             { transform: 'translate(0,0) rotate(0deg) scale(.4)', opacity: 1 },
             { transform: 'translate(' + dx + 'px,' + dy + 'px) rotate(' + spin + 'deg) scale(1)', opacity: 1, offset: 0.65 },
             { transform: 'translate(' + dx + 'px,' + (dy + 40) + 'px) rotate(' + spin * 1.3 + 'deg) scale(.9)', opacity: 0 }
           ], { duration: 1000 + Math.random() * 200, easing: 'cubic-bezier(.2,.7,.3,1)' });
-        }
         anim.onfinish = piece.remove.bind(piece);
       }
     });
