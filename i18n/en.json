@@ -58,7 +58,6 @@
     "factsLabel": "Fun facts",
     "facts": {
       "languages": "4 languages on this site",
-      "sisters": "1 of 3 sisters",
       "school": "Physics & math school",
       "grant": "Studying on a grant"
     },
@@ -107,7 +106,13 @@
     "pp": {
       "title": "PP1 / PP2",
       "what": "Programming Principles: the basics of Python and C++.",
-      "learned": ["variables", "loops", "functions", "OOP", "working with files"],
+      "learned": [
+        "variables",
+        "loops",
+        "functions",
+        "OOP",
+        "working with files"
+      ],
       "why": "My first real programs. This is where I learned to split a big problem into small steps.",
       "toggle": "Code language",
       "vizLabel": "A tiny code editor typing a short program"
@@ -115,7 +120,11 @@
     "dm": {
       "title": "Data Mining",
       "what": "Finding patterns in data.",
-      "learned": ["preprocessing", "clustering", "classification"],
+      "learned": [
+        "preprocessing",
+        "clustering",
+        "classification"
+      ],
       "why": "I love the moment hidden patterns appear in a messy dataset. It is the subject closest to my dream of becoming a data engineer.",
       "cluster": "Find clusters",
       "scatter": "Scatter again",
@@ -124,7 +133,12 @@
     "stats": {
       "title": "Statistics",
       "what": "Describing data and reasoning about uncertainty.",
-      "learned": ["descriptive statistics", "probability", "distributions", "hypothesis testing"],
+      "learned": [
+        "descriptive statistics",
+        "probability",
+        "distributions",
+        "hypothesis testing"
+      ],
       "why": "It turns uncertainty into numbers you can reason about.",
       "replay": "Draw again",
       "vizLabel": "A bell curve drawing itself above rising bars"
@@ -132,7 +146,13 @@
     "db": {
       "title": "Databases",
       "what": "Storing and organising data so it stays reliable.",
-      "learned": ["relational design", "ER diagrams", "SQL queries", "normalization", "MongoDB basics"],
+      "learned": [
+        "relational design",
+        "ER diagrams",
+        "SQL queries",
+        "normalization",
+        "MongoDB basics"
+      ],
       "why": "I love structure: a good schema feels like a tidy bookshelf.",
       "hint": "Hover a table to see its links.",
       "vizLabel": "Three small tables linked by relationship lines, like an ER diagram"
@@ -140,7 +160,12 @@
     "la": {
       "title": "Linear Algebra",
       "what": "The mathematics of vectors and matrices.",
-      "learned": ["vectors", "matrices", "vector spaces", "eigenvalues and eigenvectors"],
+      "learned": [
+        "vectors",
+        "matrices",
+        "vector spaces",
+        "eigenvalues and eigenvectors"
+      ],
       "why": "It continues my physics-and-math path and powers machine learning.",
       "rotate": "Rotate",
       "shear": "Shear",
@@ -163,7 +188,11 @@
       "summary": "A taxi-ordering service for Almaty, where I work on the database.",
       "idea": "A taxi-ordering service for Almaty.",
       "role": "The database part.",
-      "did": ["Designed tables for users, drivers, rides and payments.", "Defined the relationships between them.", "Wrote SQL queries."],
+      "did": [
+        "Designed tables for users, drivers, rides and payments.",
+        "Defined the relationships between them.",
+        "Wrote SQL queries."
+      ],
       "learnedText": "A real service depends on a clean data model.",
       "vizLabel": "A cartoon taxi driving along a dotted route between two map pins"
     },
@@ -172,7 +201,11 @@
       "summary": "Machine learning that predicts whether a person smokes from health indicators. I'm the team lead.",
       "idea": "Predict whether a person smokes from health indicators, using machine learning.",
       "role": "Team lead.",
-      "did": ["Split tasks within the team.", "Organised deadlines.", "Worked on data preprocessing and model comparison."],
+      "did": [
+        "Split tasks within the team.",
+        "Organised deadlines.",
+        "Worked on data preprocessing and model comparison."
+      ],
       "learnedText": "Leading a team is as important as writing code.",
       "badge": "Team lead",
       "vizLabel": "An animated prediction ring with a team-lead badge"
@@ -288,14 +321,54 @@
       "finished": "Just finished",
       "reread": "Re-read"
     },
-    "b1": { "title": "Gone with the Wind", "author": "Margaret Mitchell", "note": "A heroine who never gives up.", "artLabel": "Illustration: a lone tree on a red-earth hill at sunset" },
-    "b2": { "title": "Les Misérables", "author": "Victor Hugo", "note": "Mercy, justice and second chances.", "artLabel": "Illustration: a pair of silver candlesticks with a soft glow" },
-    "b3": { "title": "Pride and Prejudice", "author": "Jane Austen", "note": "Sharp dialogue and first impressions that turn out wrong.", "artLabel": "Illustration: two speech bubbles above a green hill with a small manor" },
-    "b4": { "title": "Jane Eyre", "author": "Charlotte Brontë", "note": "Quiet strength and self-respect.", "artLabel": "Illustration: a candle glowing in a window above the moors at night" },
-    "b5": { "title": "Crime and Punishment", "author": "Fyodor Dostoevsky", "note": "A whole novel inside one conscience.", "artLabel": "Illustration: a narrow yellow courtyard with one lit window" },
-    "b6": { "title": "War and Peace", "author": "Leo Tolstoy", "note": "History through ordinary lives.", "artLabel": "Illustration: a big oak in a quiet field under a wide sky" },
-    "b7": { "title": "The Master and Margarita", "author": "Mikhail Bulgakov", "note": "Magic, satire and love in Moscow.", "artLabel": "Illustration: a full moon over domed rooftops with sparkles" },
-    "b8": { "title": "Book of Words (Qara Sozder)", "author": "Abai Qunanbaiuly", "note": "Wisdom that still sounds modern.", "artLabel": "Illustration: an open notebook and a quill under a steppe sky with a yurt" }
+    "b1": {
+      "title": "Gone with the Wind",
+      "author": "Margaret Mitchell",
+      "note": "A heroine who never gives up.",
+      "artLabel": "Illustration: a lone tree on a red-earth hill at sunset"
+    },
+    "b2": {
+      "title": "Les Misérables",
+      "author": "Victor Hugo",
+      "note": "Mercy, justice and second chances.",
+      "artLabel": "Illustration: a pair of silver candlesticks with a soft glow"
+    },
+    "b3": {
+      "title": "Pride and Prejudice",
+      "author": "Jane Austen",
+      "note": "Sharp dialogue and first impressions that turn out wrong.",
+      "artLabel": "Illustration: two speech bubbles above a green hill with a small manor"
+    },
+    "b4": {
+      "title": "Jane Eyre",
+      "author": "Charlotte Brontë",
+      "note": "Quiet strength and self-respect.",
+      "artLabel": "Illustration: a candle glowing in a window above the moors at night"
+    },
+    "b5": {
+      "title": "Crime and Punishment",
+      "author": "Fyodor Dostoevsky",
+      "note": "A whole novel inside one conscience.",
+      "artLabel": "Illustration: a narrow yellow courtyard with one lit window"
+    },
+    "b6": {
+      "title": "War and Peace",
+      "author": "Leo Tolstoy",
+      "note": "History through ordinary lives.",
+      "artLabel": "Illustration: a big oak in a quiet field under a wide sky"
+    },
+    "b7": {
+      "title": "The Master and Margarita",
+      "author": "Mikhail Bulgakov",
+      "note": "Magic, satire and love in Moscow.",
+      "artLabel": "Illustration: a full moon over domed rooftops with sparkles"
+    },
+    "b8": {
+      "title": "Book of Words (Qara Sozder)",
+      "author": "Abai Qunanbaiuly",
+      "note": "Wisdom that still sounds modern.",
+      "artLabel": "Illustration: an open notebook and a quill under a steppe sky with a yurt"
+    }
   },
   "baking": {
     "kicker": "Hobbies · Baking",
@@ -312,15 +385,35 @@
     "whyLabel": "Why I love baking it",
     "flipBack": "Tap to turn back",
     "galleryTitle": "From my kitchen",
-    "photoAlt": "Something I baked, photo {n}",
+    "photo1Alt": "A homemade zebra cake with one slice cut out",
+    "photo2Alt": "An apple charlotte fresh from the oven",
+    "photo3Alt": "A homemade Napoleon cake on a white plate",
     "photoSoon": "Photo coming soon",
     "items": {
-      "cinnamon": { "name": "Cinnamon rolls", "why": "The smell fills the whole home." },
-      "napoleon": { "name": "Napoleon cake", "why": "Patience, layer by layer." },
-      "cookies": { "name": "Chocolate chip cookies", "why": "The fastest way to make my sisters happy." },
-      "cupcakes": { "name": "Cupcakes", "why": "A small canvas for decorating." },
-      "charlotte": { "name": "Charlotte (apple pie)", "why": "A cosy classic for family tea." },
-      "brownies": { "name": "Brownies", "why": "Simple, and it never fails." }
+      "cinnamon": {
+        "name": "Cinnamon rolls",
+        "why": "The smell fills the whole home."
+      },
+      "napoleon": {
+        "name": "Napoleon cake",
+        "why": "Patience, layer by layer."
+      },
+      "cookies": {
+        "name": "Chocolate chip cookies",
+        "why": "The fastest way to make my sisters happy."
+      },
+      "cupcakes": {
+        "name": "Cupcakes",
+        "why": "A small canvas for decorating."
+      },
+      "charlotte": {
+        "name": "Charlotte (apple pie)",
+        "why": "A cosy classic for family tea."
+      },
+      "brownies": {
+        "name": "Brownies",
+        "why": "Simple, and it never fails."
+      }
     }
   },
   "plans": {

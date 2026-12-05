@@ -100,7 +100,7 @@ python -c "import json;k=lambda d,p='':set().union(*[k(v,p+a+'.') if isinstance(
 - `assets/img/sabina.jpg` — hero photo (portrait; it is cropped into the blob, focused near the top). If the file is missing, an illustrated placeholder is shown automatically.
 - `assets/img/sabina-about.jpg` — photo in the About section.
 - `assets/img/studgov-workshop.jpg`, `assets/img/studgov-museum.jpg` — Student Government photo slider. If a file is missing, an illustrated campus drawing is shown instead of an empty block.
-- `assets/img/baking-1.jpg`, `baking-2.jpg`, `baking-3.jpg` — "From my kitchen" gallery. **Not included yet:** add your own photos with exactly these names (landscape, about 1200×800). Until then each slot shows an illustrated "Photo coming soon" card. Their alt text comes from `baking.photoAlt` in the JSON files.
+- `assets/img/baking-1.jpg` (zebra cake), `baking-2.jpg` (apple charlotte), `baking-3.jpg` (Napoleon cake) — "From my kitchen" gallery, shown in portrait cards. If a file is missing, that slot shows an illustrated "Photo coming soon" card. Each photo has its own alt text (`baking.photo1Alt` … `photo3Alt`).
 
 The included photos were resized for the web and their EXIF metadata (including any location data) was removed. To replace a photo, keep the same file name, or update the `src`, `width` and `height` in `index.html`. Keep images under ~200 KB each (about 900–1200 px wide, JPEG quality ~80).
 

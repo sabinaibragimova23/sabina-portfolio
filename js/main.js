@@ -1296,7 +1296,7 @@
     // Gallery: photos if present, illustrated "coming soon" cards otherwise
     var imgs = $$('.gallery img');
     imgs.forEach(function (img) { guardImage(img, 'bake', 'baking.photoSoon', 'baking.photoSoon'); });
-    onLang(function () { imgs.forEach(function (img) { img.alt = t('baking.photoAlt', { n: img.getAttribute('data-n') }); }); });
+    onLang(function () { imgs.forEach(function (img) { img.alt = t('baking.photo' + img.getAttribute('data-n') + 'Alt'); }); });
   }
 
   /* =========================================================
